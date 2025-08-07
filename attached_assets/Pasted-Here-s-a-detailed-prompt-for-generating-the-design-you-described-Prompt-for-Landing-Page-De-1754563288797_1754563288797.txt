@@ -1,0 +1,64 @@
+Here’s a detailed prompt for generating the design you described:
+
+---
+
+**Prompt for Landing Page Design:**
+
+Design a **minimalist, modern, and attractive landing page** for a migration platform. The landing page should focus on **user experience** and **easy navigation**. Upon landing, users should immediately see the option to choose their immigration destination country, with a clean and simple interface.
+
+### **Page Layout:**
+
+1. **Background & Overall Aesthetic:**
+
+   * The page should have a **soft, light-colored background** (beige, light cream, or pastel tones) to keep the design airy and welcoming.
+   * **Simple and clean typography** using modern sans-serif fonts, ensuring readability in both Persian and English.
+   * The overall design should be **minimalist** with enough space between elements to avoid clutter.
+
+2. **Header:**
+
+   * Place a simple logo at the top left (ApplyBoard or platform name) and a **language switcher** (for Persian and English).
+   * Navigation links should be minimal, with options like "Home" and "Contact Us" in small text at the top right.
+
+3. **Main Section:**
+
+   * The heading should be bold and simple in Persian: **"انتخاب کشور مقصد مهاجرت"** ("Select the country of destination for migration").
+   * Below the heading, show **five national flags** neatly arranged horizontally:
+
+     * **Germany**: A flag icon in the middle.
+     * **Italy**: A flag icon beside Germany.
+     * **Canada**: A flag icon beside Italy.
+     * **United Kingdom**: A flag icon beside Canada.
+     * **Australia**: A flag icon beside the UK.
+   * Each flag should be clearly visible and have **rounded corners** with a **slightly modern touch**.
+
+4. **"Other" Option:**
+
+   * Beneath the flags, include an **"Others"** button or option, centered in a simple rectangular box. The button should be labeled: "کشورهای دیگر" ("Other Countries").
+   * Keep the "Others" button in the same minimalist style but give it a slightly **lighter shade** to differentiate it from the flag options.
+
+5. **Country Selection Flow:**
+
+   * When a user clicks on a country flag or the "Others" button, the page should redirect to a **personalized dashboard** for that country.
+   * The country flow should reflect the immigration process for that specific country, with **tailored content** such as visa steps, application processes, and requirements displayed for each country.
+
+6. **Visual Elements:**
+
+   * Keep visual elements such as buttons, borders, and icons **simple** but **elegant**.
+   * Use **subtle animations** when a user hovers over a country flag or the "Others" button for a smooth and modern feel.
+
+7. **Footer:**
+
+   * Place minimal links to terms, privacy policies, and social media icons in a small footer at the bottom.
+
+---
+
+### **Key Design Features:**
+
+* **Color Palette**: Use soft tones such as beige, light gray, or pastel colors with a contrast color for the call-to-action buttons (e.g., light blue or green).
+* **Typography**: Use modern, sans-serif fonts. Persian text should be bold for headings and thinner for body text. Ensure the fonts are legible for users in both languages.
+* **Whitespace**: Use ample whitespace to keep the design feeling spacious and modern.
+* **Responsive Design**: The layout should be mobile-responsive, ensuring the flags and buttons are easily tappable on smaller devices.
+
+---
+
+This prompt will guide you to create a clean and modern landing page where Persian-speaking users can easily select their destination country and proceed with an immigration process tailored to their chosen country.

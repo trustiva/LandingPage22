@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migration Platform - انتخاب کشور مقصد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .flag-container {
+            perspective: 1000px;
+        }
+        
+        .flag-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .flag-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lang-switcher {
+            transition: all 0.3s ease;
+        }
+        
+        .lang-switcher:hover {
+            transform: scale(1.1);
+        }
+        
+        .other-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .other-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer-link {
+            transition: all 0.2s ease;
+        }
+        
+        .footer-link:hover {
+            transform: translateX(3px);
+        }
+    </style>
+</head>
+<body class="bg-[#f8f5f2] min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xl mr-2">
+                AB
+            </div>
+            <span class="text-xl font-semibold text-gray-800">ApplyBoard</span>
+        </div>
+        
+        <div class="flex items-center space-x-4 space-x-reverse">
+            <nav class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="#" class="text-gray-600 hover:text-blue-600 transition">خانه</a>
+                <a href="#" class="text-gray-600 hover:text-blue-600 transition">تماس با ما</a>
+            </nav>
+            
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button class="lang-switcher px-3 py-1 rounded-full bg-white text-gray-700 shadow-sm flex items-center" id="langSwitch">
+                    <span class="ml-1">EN</span>
+                    <i class="fas fa-globe text-blue-500"></i>
+                </button>
+                
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 md:py-16">
+        <div class="max-w-4xl w-full text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12" id="mainHeading">انتخاب کشور مقصد مهاجرت</h1>
+            
+            <div class="flex flex-wrap justify-center gap-6 md:gap-10 mb-12">
+                <!-- Germany -->
+                <div class="flag-container">
+                    <div class="flag-card w-24 h-16 md:w-28 md:h-20 bg-white rounded-xl shadow-md flex items-center justify-center cursor-pointer hover:bg-blue-50 border-2 border-transparent hover:border-blue-100 overflow-hidden">
+                        <img src="https://flagcdn.com/w80/de.png" alt="Germany" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-2 text-gray-700 font-medium">آلمان</p>
+                </div>
+                
+                <!-- Italy -->
+                <div class="flag-container">
+                    <div class="flag-card w-24 h-16 md:w-28 md:h-20 bg-white rounded-xl shadow-md flex items-center justify-center cursor-pointer hover:bg-green-50 border-2 border-transparent hover:border-green-100 overflow-hidden">
+                        <img src="https://flagcdn.com/w80/it.png" alt="Italy" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-2 text-gray-700 font-medium">ایتالیا</p>
+                </div>
+                
+                <!-- Canada -->
+                <div class="flag-container">
+                    <div class="flag-card w-24 h-16 md:w-28 md:h-20 bg-white rounded-xl shadow-md flex items-center justify-center cursor-pointer hover:bg-red-50 border-2 border-transparent hover:border-red-100 overflow-hidden">
+                        <img src="https://flagcdn.com/w80/ca.png" alt="Canada" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-2 text-gray-700 font-medium">کانادا</p>
+                </div>
+                
+                <!-- UK -->
+                <div class="flag-container">
+                    <div class="flag-card w-24 h-16 md:w-28 md:h-20 bg-white rounded-xl shadow-md flex items-center justify-center cursor-pointer hover:bg-blue-50 border-2 border-transparent hover:border-blue-100 overflow-hidden">
+                        <img src="https://flagcdn.com/w80/gb.png" alt="United Kingdom" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-2 text-gray-700 font-medium">انگلیس</p>
+                </div>
+                
+                <!-- Australia -->
+                <div class="flag-container">
+                    <div class="flag-card w-24 h-16 md:w-28 md:h-20 bg-white rounded-xl shadow-md flex items-center justify-center cursor-pointer hover:bg-green-50 border-2 border-transparent hover:border-green-100 overflow-hidden">
+                        <img src="https://flagcdn.com/w80/au.png" alt="Australia" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-2 text-gray-700 font-medium">استرالیا</p>
+                </div>
+            </div>
+            
+            <button class="other-btn px-8 py-3 bg-white text-blue-600 font-medium rounded-lg shadow-sm hover:shadow-md mb-12 border border-gray-200">
+                کشورهای دیگر
+                <i class="fas fa-chevron-left mr-2"></i>
+            </button>
+            
+            <div class="max-w-2xl mx-auto text-gray-600 text-sm md:text-base leading-relaxed">
+                <p id="descriptionText">پلتفرم ما به شما کمک می‌کند تا با خیال راحت و به سادگی فرآیند مهاجرت به کشور مورد نظر خود را آغاز کنید. کشور مقصد خود را انتخاب کنید تا اطلاعات دقیق و راهنمایی‌های لازم را دریافت نمایید.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white py-6 px-6 md:px-12 border-t border-gray-200">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="flex space-x-4 space-x-reverse mb-4 md:mb-0">
+                <a href="#" class="footer-link text-gray-500 hover:text-blue-600 text-sm">قوانین و مقررات</a>
+                <a href="#" class="footer-link text-gray-500 hover:text-blue-600 text-sm">حریم خصوصی</a>
+                <a href="#" class="footer-link text-gray-500 hover:text-blue-600 text-sm">درباره ما</a>
+            </div>
+            
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                    <i class="fab fa-telegram text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                    <i class="fab fa-linkedin text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="mt-4 text-center text-gray-400 text-xs">
+            <p>© 2023 ApplyBoard. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language switcher functionality
+        const langSwitch = document.getElementById('langSwitch');
+        const mainHeading = document.getElementById('mainHeading');
+        const descriptionText = document.getElementById('descriptionText');
+        
+        let isEnglish = false;
+        
+        langSwitch.addEventListener('click', function() {
+            isEnglish = !isEnglish;
+            
+            if (isEnglish) {
+                mainHeading.textContent = "Select Your Migration Destination";
+                descriptionText.textContent = "Our platform helps you start your immigration process to your desired country with ease and peace of mind. Select your destination country to receive detailed information and necessary guidance.";
+                langSwitch.innerHTML = '<span class="ml-1">FA</span><i class="fas fa-globe text-blue-500"></i>';
+                document.documentElement.dir = 'ltr';
+            } else {
+                mainHeading.textContent = "انتخاب کشور مقصد مهاجرت";
+                descriptionText.textContent = "پلتفرم ما به شما کمک می‌کند تا با خیال راحت و به سادگی فرآیند مهاجرت به کشور مورد نظر خود را آغاز کنید. کشور مقصد خود را انتخاب کنید تا اطلاعات دقیق و راهنمایی‌های لازم را دریافت نمایید.";
+                langSwitch.innerHTML = '<span class="ml-1">EN</span><i class="fas fa-globe text-blue-500"></i>';
+                document.documentElement.dir = 'rtl';
+            }
+        });
+        
+        // Flag click handlers
+        const flags = document.querySelectorAll('.flag-card');
+        flags.forEach(flag => {
+            flag.addEventListener('click', function() {
+                // In a real application, this would redirect to the country-specific page
+                alert('Redirecting to country-specific dashboard...');
+            });
+        });
+        
+        // Other countries button
+        const otherBtn = document.querySelector('.other-btn');
+        otherBtn.addEventListener('click', function() {
+            // In a real application, this would show more country options
+            alert('Showing more country options...');
+        });
+    </script>
+</body>
+</html>

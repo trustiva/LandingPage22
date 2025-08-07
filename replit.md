@@ -1,0 +1,79 @@
+# Migration Platform
+
+## Overview
+
+This is a multilingual migration platform that helps users select destination countries and navigate immigration processes. The application features a modern, minimalist landing page with country selection functionality, supporting both Persian (RTL) and English languages. Users can choose from five main countries (Germany, Italy, Canada, UK, Australia) or explore other options, with each country offering specialized visa information.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **React + TypeScript**: Modern component-based frontend with type safety
+- **Vite**: Fast build tool and development server with hot module replacement
+- **Wouter**: Lightweight client-side routing for single-page application navigation
+- **Tailwind CSS**: Utility-first styling framework with custom design system
+- **Shadcn/ui**: Comprehensive component library built on Radix UI primitives
+- **RTL Support**: Built-in right-to-left text direction for Persian language
+
+### State Management
+- **TanStack Query**: Server state management for API calls and caching
+- **React Context**: Local state management for language switching and user preferences
+- **Custom Hooks**: Reusable logic for language switching and mobile detection
+
+### Backend Architecture
+- **Express.js**: RESTful API server with middleware support
+- **TypeScript**: Type-safe server-side development
+- **ESM Modules**: Modern module system throughout the application
+- **Memory Storage**: In-memory data storage with interface for future database integration
+
+### Database & ORM
+- **Drizzle ORM**: Type-safe SQL query builder and schema management
+- **PostgreSQL**: Primary database (configured but using memory storage currently)
+- **Neon Database**: Cloud PostgreSQL provider integration ready
+- **Schema-first**: Database schema defined in shared TypeScript types
+
+### Internationalization
+- **Dual Language Support**: Persian (RTL) and English (LTR) with dynamic switching
+- **Content Management**: Centralized content object with language-specific strings
+- **Font Integration**: Vazirmatn for Persian, Inter for English text
+- **Direction Switching**: Automatic layout direction changes based on language
+
+### UI/UX Design
+- **Minimalist Aesthetic**: Clean, modern design with soft color palette
+- **Country Flag Selection**: Interactive flag-based country selection interface
+- **Responsive Design**: Mobile-first approach with adaptive layouts
+- **Animation System**: Smooth transitions and hover effects for enhanced UX
+- **Accessibility**: ARIA compliance and keyboard navigation support
+
+## External Dependencies
+
+### UI Components
+- **Radix UI**: Headless component primitives for accessibility and keyboard navigation
+- **Embla Carousel**: Touch-friendly carousel component for mobile experiences
+- **Lucide React**: Comprehensive icon library with consistent styling
+- **Class Variance Authority**: Utility for building variant-based component APIs
+
+### Development Tools
+- **ESBuild**: Fast bundling for production builds
+- **TSX**: TypeScript execution for development server
+- **PostCSS + Autoprefixer**: CSS processing and vendor prefix automation
+- **Font Awesome**: Icon library for social media and UI elements
+
+### Styling & Fonts
+- **Google Fonts**: Vazirmatn (Persian) and Inter (English) font families
+- **Custom CSS Variables**: Design token system for consistent theming
+- **Tailwind Plugins**: Extended functionality for animations and utilities
+
+### Database & Backend
+- **Neon Serverless**: Cloud PostgreSQL database provider
+- **Drizzle Kit**: Database migration and development tools
+- **Zod**: Runtime type validation and schema validation
+- **Express Session**: Session management middleware
+
+### Development Environment
+- **Replit Integration**: Cloud development environment support
+- **Vite Plugins**: Runtime error overlay and development tools
+- **TypeScript Compiler**: Strict type checking and modern ES features

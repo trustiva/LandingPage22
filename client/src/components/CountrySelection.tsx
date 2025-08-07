@@ -1,8 +1,10 @@
 import { useLanguage } from '../hooks/useLanguage';
+import { useLocation } from 'wouter';
 import type { Country } from '@shared/types';
 
 export default function CountrySelection() {
   const { content } = useLanguage();
+  const [, setLocation] = useLocation();
 
   const countries: Country[] = [
     {
@@ -43,13 +45,11 @@ export default function CountrySelection() {
   ];
 
   const handleCountrySelect = (countryCode: string) => {
-    // TODO: Navigate to country-specific dashboard
-    console.log(`Redirecting to ${countryCode} dashboard...`);
+    setLocation(`/country/${countryCode}`);
   };
 
   const handleOtherCountries = () => {
-    // TODO: Show modal with extended country list or navigate to all countries page
-    console.log('Opening extended country selection...');
+    setLocation('/countries');
   };
 
   return (
@@ -66,11 +66,11 @@ export default function CountrySelection() {
         </div>
         
         {/* Country Selection Grid */}
-        <div className="stagger-animation flex flex-wrap justify-center gap-6 md:gap-10 mb-16">
+        <div className="stagger-animation flex flex-wrap justify-center gap-8 md:gap-12 mb-20">
           {countries.map((country) => (
             <div key={country.code} className="flag-container">
               <div 
-                className={`flag-card w-28 h-20 md:w-36 md:h-24 bg-white rounded-2xl shadow-lg flex items-center justify-center cursor-pointer border-2 border-transparent ${country.hoverColor} overflow-hidden`}
+                className={`flag-card w-32 h-24 md:w-40 md:h-28 bg-white rounded-2xl shadow-lg flex items-center justify-center cursor-pointer border-2 border-gray-100 ${country.hoverColor} overflow-hidden`}
                 onClick={() => handleCountrySelect(country.code)}
               >
                 <img 
@@ -79,20 +79,20 @@ export default function CountrySelection() {
                   className="flag-img w-full h-full object-cover rounded-xl" 
                 />
               </div>
-              <p className="country-name mt-3 text-gray-700 font-semibold">{country.name}</p>
-              <p className="text-xs text-gray-500 mt-1">{country.subtext}</p>
+              <p className="country-name mt-4 text-gray-700 font-semibold text-base">{country.name}</p>
+              <p className="country-subtext text-sm mt-2 font-medium">{country.subtext}</p>
             </div>
           ))}
         </div>
         
         {/* Other Countries Button */}
-        <div className="fade-in mb-12">
+        <div className="fade-in mb-16">
           <button 
-            className="other-btn px-10 py-4 text-blue-600 font-semibold rounded-2xl shadow-lg border-2 border-gray-200 hover:border-blue-300 flex items-center space-x-3 space-x-reverse mx-auto"
+            className="other-btn px-12 py-5 text-blue-600 font-bold text-lg rounded-2xl shadow-lg border-2 border-gray-200 hover:border-blue-300 flex items-center space-x-3 space-x-reverse mx-auto"
             onClick={handleOtherCountries}
           >
             <span>{content.otherBtnText}</span>
-            <i className="fas fa-chevron-left text-sm"></i>
+            <i className="fas fa-chevron-left text-base ml-2"></i>
           </button>
         </div>
         

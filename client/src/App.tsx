@@ -5,12 +5,16 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "./hooks/useLanguage";
 import Home from "./pages/home";
+import CountryDashboard from "./pages/country-dashboard";
+import AllCountries from "./pages/all-countries";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/countries" component={AllCountries} />
+      <Route path="/country/:country" component={CountryDashboard} />
       <Route component={NotFound} />
     </Switch>
   );

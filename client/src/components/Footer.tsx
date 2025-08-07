@@ -17,17 +17,17 @@ export default function Footer() {
           
           {/* Social Media Icons */}
           <div className="flex space-x-4 space-x-reverse">
-            <a href="#" className="social-icon w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
-              <i className="fab fa-instagram text-lg"></i>
+            <a href="#" className="social-icon w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
+              <i className="fab fa-instagram text-xl"></i>
             </a>
-            <a href="#" className="social-icon w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
-              <i className="fab fa-telegram text-lg"></i>
+            <a href="#" className="social-icon w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
+              <i className="fab fa-telegram text-xl"></i>
             </a>
-            <a href="#" className="social-icon w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
-              <i className="fab fa-linkedin text-lg"></i>
+            <a href="#" className="social-icon w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
+              <i className="fab fa-linkedin text-xl"></i>
             </a>
-            <a href="#" className="social-icon w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
-              <i className="fab fa-whatsapp text-lg"></i>
+            <a href="#" className="social-icon w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-50 hover:text-blue-600">
+              <i className="fab fa-whatsapp text-xl"></i>
             </a>
           </div>
         </div>

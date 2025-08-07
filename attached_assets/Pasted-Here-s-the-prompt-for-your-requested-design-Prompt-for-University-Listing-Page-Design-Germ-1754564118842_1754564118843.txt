@@ -1,0 +1,70 @@
+Here’s the prompt for your requested design:
+
+---
+
+**Prompt for University Listing Page Design (Germany Example):**
+
+Create a **visually engaging, modern, and minimalist university listing page** for users who click on a specific country flag (e.g., Germany). The design should highlight a collection of **100 universities** in Germany, each displayed as a **polaroid-style image**, with a short description under each university image. The vibe of the universities should be aligned with the aesthetic of the images provided, giving the page a **cohesive, warm, and inviting feeling**.
+
+### **Page Structure:**
+
+1. **Header Section:**
+
+   * The header should feature the country’s flag (Germany) prominently.
+   * A **large header title** in Persian: **"دانشگاه‌های آلمان"** (Germany Universities).
+   * Subheading: **"لیست 100 دانشگاه آلمان با تصاویر جذاب و توضیحات کوتاه"** ("List of 100 German Universities with Attractive Images and Short Descriptions").
+
+2. **Main University Listing:**
+
+   * Below the header, present the list of **100 universities** in a **grid format**.
+   * Each university should be displayed as a **polaroid-style image** (similar to the second image you provided), creating a retro yet fresh look.
+
+     * The images should be **high-quality** and evoke a welcoming, modern atmosphere (matching the vibrant and airy feel of the photos you shared).
+     * The polaroid images should have a **soft white border** and a **shadow effect** to give them depth, mimicking a printed photograph.
+
+3. **University Information:**
+
+   * Below each image, display a short description in Persian. The text should be concise but informative. Each university name should be in bold, followed by a brief description in **one or two lines**.
+   * Example description text: “دانشگاه فنی برلین یکی از دانشگاه‌های معتبر با تمرکز بر مهندسی و فناوری است” ("Berlin Technical University is one of the prestigious universities, focusing on engineering and technology").
+   * Ensure that the descriptions are short and **easy to read** while still conveying key information.
+
+4. **Visual Consistency:**
+
+   * Maintain a **warm and inviting color scheme** for all university images to match the provided photo style (similar to the feel of the second image).
+   * The images should have a **natural, sunlit, slightly faded color effect** to match the relaxed vibe of the photos you shared. The images should evoke a sense of **adventure and openness**.
+
+5. **University Cards Design:**
+
+   * Each university card (polaroid) should have a **rounded corner** to enhance the modern aesthetic.
+   * Add a **soft shadow** to each card to give depth, making them appear slightly raised from the page for a more tactile feel.
+
+6. **Grid Layout:**
+
+   * Display the universities in **rows of four** or **five** images per row to avoid clutter.
+   * Ensure that each row of universities has enough spacing between the cards to allow them to breathe.
+   * Include a **scrolling effect** for users to easily browse through the university options.
+
+7. **Interactive Elements:**
+
+   * **Hover Effects**: When users hover over a university card, the image should have a **slight zoom-in effect**, and the university’s name and description should fade in smoothly.
+   * Include a **"View Details"** button beneath each university description for more in-depth information on the university.
+
+8. **Footer:**
+
+   * Place a footer at the bottom of the page with links to other countries’ university listings, and **contact** and **help** information.
+   * Social media icons for **sharing** the page on platforms like Instagram, Facebook, etc.
+
+### **Design Style:**
+
+* **Soft color palette**: Utilize pastel tones and light hues that align with the warm and inviting feeling of the polaroid photos.
+* **Modern typography**: Use clean and modern fonts for all text, ensuring legibility and a user-friendly experience.
+* The vibe should feel **light, warm, and approachable**, making users excited about exploring universities abroad.
+
+### **Additional Notes:**
+
+* The university images should represent the diversity of each institution (e.g., campuses, students, architecture) to highlight the culture of each university.
+* Each university card should be clickable, leading to a detailed page with more in-depth information about that specific university.
+
+---
+
+This prompt will ensure a **beautiful, immersive experience** for users exploring German universities, with a visually appealing layout, friendly atmosphere, and interactive features that will make the journey of discovering education abroad feel exciting and engaging.

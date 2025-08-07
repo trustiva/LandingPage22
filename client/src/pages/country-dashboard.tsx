@@ -352,11 +352,14 @@ export default function CountryDashboard() {
             }
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-50 transition-all transform hover:scale-105">
-              {language.code === 'fa' ? 'شروع مشاوره رایگان' : 'Start Free Consultation'}
+            <button 
+              onClick={() => setLocation(`/universities/${countryCode}`)}
+              className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-50 transition-all transform hover:scale-105"
+            >
+              {language.code === 'fa' ? 'مشاهده دانشگاه‌ها' : 'View Universities'}
             </button>
             <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-blue-600 transition-all">
-              {language.code === 'fa' ? 'دانلود راهنما' : 'Download Guide'}
+              {language.code === 'fa' ? 'شروع مشاوره رایگان' : 'Start Free Consultation'}
             </button>
           </div>
         </div>

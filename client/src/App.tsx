@@ -7,6 +7,8 @@ import { LanguageProvider } from "./hooks/useLanguage";
 import Home from "./pages/home";
 import CountryDashboard from "./pages/country-dashboard";
 import AllCountries from "./pages/all-countries";
+import Universities from "./pages/universities";
+import UniversityDetail from "./pages/university-detail";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -15,6 +17,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/countries" component={AllCountries} />
       <Route path="/country/:country" component={CountryDashboard} />
+      <Route path="/universities/:country" component={Universities} />
+      <Route path="/university/:country/:university" component={UniversityDetail} />
       <Route component={NotFound} />
     </Switch>
   );

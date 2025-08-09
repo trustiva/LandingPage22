@@ -21,6 +21,7 @@ interface Testimonial {
   image: string;
   rating: number;
   country: string;
+  flag?: string;
 }
 
 interface CountryInfo {
@@ -73,10 +74,191 @@ export default function CountryDashboard() {
   const { language } = useLanguage();
   const [selectedCountry, setSelectedCountry] = useState('');
   
-  const countryCode = params.country || 'canada';
+  const countryCode = params.country || 'australia';
 
   const countryData = useMemo(() => {
     const data: Record<string, CountryInfo> = {
+      australia: {
+        hero: {
+          title: language.code === 'fa' ? 'سفر شما برای تحصیل در استرالیا از اینجا شروع می‌شود' : 'Your Journey to Study in Australia Starts Here',
+          subtitle: language.code === 'fa' 
+            ? 'استرالیا ممکن است انتخاب اول شما برای تحصیل در خارج باشد به دلایل بسیاری: تعالی آکادمیک، سبک زندگی آرام، فرصت‌های شغلی هیجان‌انگیز و موارد دیگر. همه چیز در مورد استرالیا بیاموزید و نحوه شروع سفر تحصیلی خود را در آنجا با اطلاعات این صفحه بدانید.'
+            : 'Australia might be your top study abroad choice for so many reasons: academic excellence, laid-back lifestyle, exciting job opportunities, and more. Learn all about Australia, and how to begin your study journey there, with the information on this page.',
+          searchPlaceholder: language.code === 'fa' ? 'جستجوی دوره‌ها...' : 'Course title here...',
+          popularSearches: [
+            { fa: 'مهندسی', en: 'Engineering' },
+            { fa: 'علوم کامپیوتر', en: 'Computer Science' },
+            { fa: 'بهداشت', en: 'Health' }
+          ]
+        },
+        tabs: [
+          { 
+            id: 'academics', 
+            title: language.code === 'fa' ? 'آکادمیک' : 'ACADEMICS',
+            content: {
+              title: language.code === 'fa' ? 'تحصیل محترم جهانی دریافت کنید' : 'Get a Globally Respected Education',
+              description: language.code === 'fa' 
+                ? 'استرالیا گزینه‌های هیجان‌انگیز و با کیفیت بالای فراوانی برای سفر تحصیل در خارج شما ارائه می‌دهد. دانشگاه‌های معتبر و موسسات تجاری بسیار این کشور در سراسر جهان به خاطر کیفیت و نوآوری شناخته شده‌اند. در واقع، سیستم آموزشی استرالیا تحت نظارت دقیق دولت قرار دارد تا استاندارد بالای کیفیت آن حفظ شود.'
+                : 'Australia offers plenty of exciting, high-quality options for your study abroad journey. The country\'s many prestigious universities and trade institutes are recognized around the world for their quality and innovation. In fact, Australia\'s education system is closely regulated by the government to uphold its high standard of quality.'
+            }
+          },
+          { 
+            id: 'satisfaction', 
+            title: language.code === 'fa' ? 'رضایت' : 'SATISFACTION',
+            content: {
+              title: language.code === 'fa' ? 'دانشجویان متوجه استرالیا راضی هستند' : 'Australia-Bound Students Are Satisfied',
+              description: language.code === 'fa' 
+                ? 'طبق آخرین نظرسنجی‌های تجربه دانشجویی که توسط دولت استرالیا ارائه شده، دانشجویان بین‌المللی در استرالیا به طور فزاینده‌ای از منابع یادگیری و تعامل خود راضی شده‌اند و به طور کلی، اکثر دانشجویان از وضعیت تحصیل استرالیایی خود بسیار راضی هستند. حدود ۷۵٪ از دانشجویان از کیفیت تجربه آموزشی خود راضی هستند.'
+                : 'According to the latest Student Experience Surveys given by the Australian government, international students in Australia have become increasingly satisfied with their learning resources and engagement over time, and in general, most students are very satisfied with their Australian study situation. Around 75% of students are satisfied with the quality of their education experience.'
+            }
+          },
+          { 
+            id: 'experience', 
+            title: language.code === 'fa' ? 'تجربه' : 'EXPERIENCE',
+            content: {
+              title: language.code === 'fa' ? 'در حین تحصیل و پس از فارغ‌التحصیلی کار کنید' : 'Work While Studying and After Graduation',
+              description: language.code === 'fa' 
+                ? 'برای اکثر دانشجویان بین‌المللی، تحصیل عالی در خارج از کشور پله‌ای به سوی یک شغل هیجان‌انگیز مادام‌العمر است. خوشبختانه، استرالیا قوانین سخاوتمندانه کار در حین تحصیل ارائه می‌دهد تا به شما کمک کند تحصیلات خود را تأمین مالی کنید و ارتباطات بسازید.'
+                : 'For most international students, a great education abroad is a stepping stone to an exciting lifelong career. Thankfully, Australia offers generous work-while-studying rules to help you fund your studies and build connections.'
+            }
+          },
+          { 
+            id: 'life', 
+            title: language.code === 'fa' ? 'زندگی' : 'LIFE',
+            content: {
+              title: language.code === 'fa' ? 'از زندگی کنار امواج لذت ببرید' : 'Enjoy Life by the Waves',
+              description: language.code === 'fa' 
+                ? 'دلیلی وجود دارد که استرالیا با سبک زندگی آرام، لذت‌بخش و با کیفیت بالا مرتبط است. طبق شاخص زندگی بهتر OECD، استرالیا در رضایت از زندگی، سلامت، آموزش، مشارکت مدنی و موارد دیگر بالاتر از میانگین رتبه‌بندی شده است.'
+                : 'There\'s a reason Australia is associated with a laid-back, enjoyable, high quality of life. According to the OECD Better Life Index, Australia ranks above average in life satisfaction, health, education, civic engagement, and more.'
+            }
+          },
+          { 
+            id: 'community', 
+            title: language.code === 'fa' ? 'جامعه' : 'COMMUNITY',
+            content: {
+              title: language.code === 'fa' ? 'به جامعه‌ای امن و مهمان‌نواز بپیوندید' : 'Join a Safe and Welcoming Community',
+              description: language.code === 'fa' 
+                ? 'استرالیا به خاطر زیبایی طبیعی، شهرهای چندفرهنگی و مردم دوستانه‌اش شناخته شده است! مهم نیست در کدام طرف استرالیا قرار بگیرید، جوامع امن و پر جنب و جوشی پر از مردم مهربان و مهربان پیدا خواهید کرد.'
+                : 'Australia\'s known for its natural beauty, multicultural cities, and friendly people! No matter which side of Australia you end up on, you\'ll find safe and vibrant communities full of caring, kind people.'
+            }
+          }
+        ],
+        programs: [
+          {
+            university: language.code === 'fa' ? 'دانشگاه گریفیث' : 'Griffith University',
+            degree: language.code === 'fa' ? 'کارشناسی مهندسی (افتخاری)' : 'Bachelor of Engineering (Honours)',
+            category: language.code === 'fa' ? 'مهندسی' : 'Engineering',
+            duration: language.code === 'fa' ? '۴ سال' : '4 Years',
+            level: language.code === 'fa' ? 'کارشناسی' : 'Undergraduate'
+          },
+          {
+            university: language.code === 'fa' ? 'دانشگاه لا ترب' : 'La Trobe University',
+            degree: language.code === 'fa' ? 'کارشناسی علوم بهداشت' : 'Bachelor of Health Sciences',
+            category: language.code === 'fa' ? 'علوم بهداشت' : 'Health Sciences',
+            duration: language.code === 'fa' ? '۳ سال' : '3 Years',
+            level: language.code === 'fa' ? 'کارشناسی' : 'Undergraduate'
+          },
+          {
+            university: language.code === 'fa' ? 'دانشگاه دیکین - جیلانگ' : 'Deakin University - Geelong',
+            degree: language.code === 'fa' ? 'کارشناسی مددکاری اجتماعی' : 'Bachelor of Social Work',
+            category: language.code === 'fa' ? 'علوم اجتماعی' : 'Social Sciences',
+            duration: language.code === 'fa' ? '۴ سال' : '4 Years',
+            level: language.code === 'fa' ? 'کارشناسی' : 'Undergraduate'
+          }
+        ],
+        testimonials: [
+          {
+            name: language.code === 'fa' ? 'سارا م.' : 'Sarah M.',
+            university: language.code === 'fa' ? 'دانشگاه ملبورن' : 'University of Melbourne',
+            program: language.code === 'fa' ? 'کارشناسی ارشد مهندسی' : 'Master of Engineering',
+            quote: language.code === 'fa' 
+              ? 'استرالیا همه چیزی که می‌خواستم و بیشتر بود. کیفیت آموزش فوق‌العاده است و سبک زندگی عالی است.'
+              : 'Australia was everything I wanted and more. The quality of education is exceptional and the lifestyle is amazing.',
+            rating: 5,
+            flag: '🇮🇷'
+          },
+          {
+            name: language.code === 'fa' ? 'علی ر.' : 'Ali R.',
+            university: language.code === 'fa' ? 'دانشگاه سیدنی' : 'University of Sydney',
+            program: language.code === 'fa' ? 'کارشناسی علوم کامپیوتر' : 'Bachelor of Computer Science',
+            quote: language.code === 'fa' 
+              ? 'فرصت‌های کاری در حین تحصیل عالی است و شهرها بسیار چندفرهنگی هستند.'
+              : 'The work opportunities while studying are excellent and the cities are so multicultural.',
+            rating: 5,
+            flag: '🇮🇷'
+          }
+        ],
+        languageSection: {
+          title: language.code === 'fa' ? 'مدرک تسلط زبان انگلیسی در استرالیا' : 'Proof of English Proficiency in Australia',
+          description: language.code === 'fa' 
+            ? 'برای تحصیل در استرالیا، باید نمره آزمون تسلط زبان انگلیسی واجد شرایط از سه سال گذشته داشته باشید. آزمون‌های پذیرفته شده و الزامات نمره بر اساس دوره و موسسه متفاوت است.'
+            : 'To study in Australia, you\'ll need an eligible English language proficiency test score from within the past three years. Accepted tests and score requirements vary by course and institution.',
+          benefits: [
+            language.code === 'fa' ? 'TOEFL' : 'TOEFL',
+            language.code === 'fa' ? 'IELTS' : 'IELTS',
+            language.code === 'fa' ? 'PTE' : 'PTE',
+            language.code === 'fa' ? 'Cambridge C1' : 'Cambridge C1'
+          ]
+        },
+        workStudySection: {
+          title: language.code === 'fa' ? 'کار در حین تحصیل' : 'Work While Studying',
+          description: language.code === 'fa' 
+            ? 'در شرایط عادی، استرالیا به دانشجویان بین‌المللی اجازه می‌دهد تا ۴۸ ساعت در هر دو هفته در حین تحصیل کار کنند. سپس، وقتی تحصیلات شما به پایان می‌رسد، ممکن است واجد شرایط باشید تا مدت زمان مشخصی پس از فارغ‌التحصیلی بمانید و کار کنید.'
+            : 'Under normal circumstances, Australia allows international students to work up to 48 hours per fortnight (every two weeks) while studying. Then, when your studies finish, you may qualify to stay and work for a set amount of time after graduating.',
+          benefits: [
+            language.code === 'fa' ? '۴۸ ساعت هر ۲ هفته در حین تحصیل' : '48 hours every 2 weeks while studying',
+            language.code === 'fa' ? '۱ تا ۳ سال کار پس از تحصیل' : '1 to 3 years work after study',
+            language.code === 'fa' ? 'ویزای فارغ‌التحصیل موقت' : 'Temporary Graduate visa (subclass 485)',
+            language.code === 'fa' ? 'تجربه کار در رشته تخصصی' : 'Work experience in your field'
+          ]
+        },
+        facts: [
+          {
+            title: language.code === 'fa' ? 'بیش از ۷۰۰,۰۰۰ دانشجوی بین‌المللی' : '700,000+ International Students',
+            description: language.code === 'fa' 
+              ? 'به بیش از ۷۰۰,۰۰۰ دانشجوی بین‌المللی دیگر در استرالیا بپیوندید و تجربه آموزشی فراموش‌نشدنی در پایین آنجا داشته باشید.'
+              : 'Join the 700,000+ other international students in Australia and have an unforgettable educational journey Down Under.'
+          },
+          {
+            title: language.code === 'fa' ? '۷۵٪ رضایت از کیفیت آموزش' : '75% Satisfaction with Education Quality',
+            description: language.code === 'fa' 
+              ? 'حدود ۷۵٪ از دانشجویان از کیفیت تجربه آموزشی خود در استرالیا راضی هستند.'
+              : 'Around 75% of students are satisfied with the quality of their education experience in Australia.'
+          }
+        ],
+        tuitionSection: {
+          title: language.code === 'fa' ? 'هزینه‌های تحصیل' : 'Tuition Costs',
+          description: language.code === 'fa' 
+            ? 'استرالیا گزینه‌های آموزشی مقرون‌به‌صرفه با کیفیت جهانی ارائه می‌دهد'
+            : 'Australia offers affordable education options with world-class quality',
+          ranges: [
+            {
+              level: language.code === 'fa' ? 'کالج‌های عمومی' : 'Public Colleges',
+              cost: language.code === 'fa' ? '۲۰,۰۰۰ - ۳۵,۰۰۰ AUD' : 'AUD $20,000 - $35,000'
+            },
+            {
+              level: language.code === 'fa' ? 'دانشگاه‌های عمومی' : 'Public Universities',
+              cost: language.code === 'fa' ? '۲۵,۰۰۰ - ۴۵,۰۰۰ AUD' : 'AUD $25,000 - $45,000'
+            },
+            {
+              level: language.code === 'fa' ? 'دانشگاه‌های خصوصی' : 'Private Universities',
+              cost: language.code === 'fa' ? '۳۰,۰۰۰ - ۶۰,۰۰۰ AUD' : 'AUD $30,000 - $60,000'
+            }
+          ]
+        },
+        communitySection: {
+          title: language.code === 'fa' ? 'جامعه‌ای امن و مهمان‌نواز' : 'Safe and Welcoming Community',
+          description: language.code === 'fa' 
+            ? 'استرالیا به عنوان جامعه‌ای متنوع و چندفرهنگی، بسیار مهمان‌نواز مهاجران و دانشجویان بین‌المللی است - یعنی در هر کجای کشور که بروید چهره‌های دوستانه پیدا خواهید کرد.'
+            : 'As a particularly diverse and multicultural society, Australia is very welcoming to immigrants and international students alike—meaning you\'ll find friendly faces wherever in the country you go.',
+          features: [
+            language.code === 'fa' ? 'شهرهای چندفرهنگی' : 'Multicultural cities',
+            language.code === 'fa' ? 'زیبایی طبیعی' : 'Natural beauty',
+            language.code === 'fa' ? 'مردم دوستانه' : 'Friendly people',
+            language.code === 'fa' ? 'جوامع امن' : 'Safe communities'
+          ]
+        }
+      },
       canada: {
         name: language.code === 'fa' ? 'کانادا' : 'Canada',
         flag: 'https://flagcdn.com/w160/ca.png',
@@ -492,26 +674,42 @@ export default function CountryDashboard() {
             {/* Left Content */}
             <div className="space-y-6">
               <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                <span className="text-blue-600">{countryData.heroTitle.split(' ').slice(0, 3).join(' ')}</span>
-                <br />
-                <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                  {countryData.heroTitle.split(' ').slice(3).join(' ')}
-                </span>
+                {countryCode === 'australia' ? (
+                  <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    {countryData.hero?.title || 'Study in Australia'}
+                  </span>
+                ) : (
+                  <>
+                    <span className="text-blue-600">{(countryData.heroTitle || '').split(' ').slice(0, 3).join(' ')}</span>
+                    <br />
+                    <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                      {(countryData.heroTitle || '').split(' ').slice(3).join(' ')}
+                    </span>
+                  </>
+                )}
               </h1>
               
               <p className="text-lg text-gray-600 leading-relaxed">
-                {countryData.heroSubtitle}
+                {countryCode === 'australia' 
+                  ? countryData.hero?.subtitle || 'Study in Australia' 
+                  : countryData.heroSubtitle || ''
+                }
               </p>
 
               {/* Search Form - ApplyBoard Style */}
               <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
                 <div className="flex items-center gap-3 mb-4">
                   <img 
-                    src={countryData.flag}
-                    alt={countryData.name}
+                    src={countryCode === 'australia' ? 'https://flagcdn.com/w20/au.png' : countryData.flag || ''}
+                    alt={countryCode === 'australia' ? 'Australia' : countryData.name || ''}
                     className="w-8 h-6 rounded object-cover"
                   />
-                  <span className="text-lg font-semibold text-gray-900">{countryData.name}</span>
+                  <span className="text-lg font-semibold text-gray-900">
+                    {countryCode === 'australia' 
+                      ? (language.code === 'fa' ? 'استرالیا' : 'Australia')
+                      : countryData.name || ''
+                    }
+                  </span>
                 </div>
                 
                 <form onSubmit={handleSearchSubmit} className="space-y-4">
@@ -567,29 +765,56 @@ export default function CountryDashboard() {
               </div>
             </div>
 
-            {/* Right Content - Canadian Images */}
+            {/* Right Content - Country Specific Images */}
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
-                <img 
-                  src="https://images.unsplash.com/photo-1503614472-8c93d56cd601?w=300&h=200&fit=crop"
-                  alt="Toronto skyline"
-                  className="rounded-2xl shadow-lg w-full h-48 object-cover"
-                />
-                <img 
-                  src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=300&h=200&fit=crop"
-                  alt="Canadian students"
-                  className="rounded-2xl shadow-lg w-full h-48 object-cover mt-8"
-                />
-                <img 
-                  src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=300&h=200&fit=crop"
-                  alt="University of Toronto"
-                  className="rounded-2xl shadow-lg w-full h-48 object-cover -mt-8"
-                />
-                <img 
-                  src="https://images.unsplash.com/photo-1552168324-d612d77725e3?w=300&h=200&fit=crop"
-                  alt="Canadian landscape"
-                  className="rounded-2xl shadow-lg w-full h-48 object-cover"
-                />
+                {countryCode === 'australia' ? (
+                  <>
+                    <img 
+                      src="https://images.unsplash.com/photo-1527203561188-dae1bc1a417f?w=300&h=200&fit=crop"
+                      alt="Sydney Opera House and Harbour Bridge"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop"
+                      alt="Student with books - Australian university"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover mt-8"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=300&h=200&fit=crop"
+                      alt="Melbourne city skyline"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover -mt-8"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1583531172005-814191b8b6c2?w=300&h=200&fit=crop"
+                      alt="Australian flag and university"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <img 
+                      src="https://images.unsplash.com/photo-1503614472-8c93d56cd601?w=300&h=200&fit=crop"
+                      alt="Toronto skyline"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=300&h=200&fit=crop"
+                      alt="Canadian students"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover mt-8"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=300&h=200&fit=crop"
+                      alt="University of Toronto"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover -mt-8"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1552168324-d612d77725e3?w=300&h=200&fit=crop"
+                      alt="Canadian landscape"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover"
+                    />
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -601,24 +826,41 @@ export default function CountryDashboard() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              {language.code === 'fa' 
-                ? `۵ دلیل فوق‌العاده برای تحصیل در ${countryData.name}`
-                : `5 Incredible Reasons to Study in ${countryData.name}`
+              {countryCode === 'australia' 
+                ? (language.code === 'fa' ? '۵ دلیل فوق‌العاده برای تحصیل در استرالیا' : '5 Incredible Reasons to Study in Australia')
+                : (language.code === 'fa' 
+                  ? `۵ دلیل فوق‌العاده برای تحصیل در ${countryData.name || ''}`
+                  : `5 Incredible Reasons to Study in ${countryData.name || ''}`
+                )
               }
             </h2>
             <div className="flex justify-center gap-2 mb-8">
-              {['Academic', 'Scholarships', 'Experience', 'Environment', 'Opportunity'].map((tab, index) => (
-                <button 
-                  key={tab}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                    index === 0 
-                      ? 'bg-blue-600 text-white' 
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
+              {countryCode === 'australia' 
+                ? countryData.tabs?.map((tab: any, index: number) => (
+                    <button 
+                      key={tab.id}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                        index === 0 
+                          ? 'bg-blue-600 text-white' 
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      {tab.title}
+                    </button>
+                  ))
+                : ['Academic', 'Scholarships', 'Experience', 'Environment', 'Opportunity'].map((tab, index) => (
+                    <button 
+                      key={tab}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                        index === 0 
+                          ? 'bg-blue-600 text-white' 
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))
+              }
             </div>
           </div>
 
@@ -627,11 +869,21 @@ export default function CountryDashboard() {
               <div className="bg-blue-600 text-white p-8 rounded-2xl">
                 <div className="flex items-start gap-4 mb-6">
                   <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
-                    <i className={`${countryData.reasons[0].icon} text-xl`}></i>
+                    <i className="fas fa-graduation-cap text-xl"></i>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold mb-3">{countryData.reasons[0].title}</h3>
-                    <p className="text-blue-100 leading-relaxed">{countryData.reasons[0].description}</p>
+                    <h3 className="text-xl font-bold mb-3">
+                      {countryCode === 'australia' 
+                        ? countryData.tabs?.[0]?.content?.title || 'Get a Globally Respected Education'
+                        : countryData.reasons?.[0]?.title || 'Excellence in Education'
+                      }
+                    </h3>
+                    <p className="text-blue-100 leading-relaxed">
+                      {countryCode === 'australia' 
+                        ? countryData.tabs?.[0]?.content?.description || 'High quality education system'
+                        : countryData.reasons?.[0]?.description || 'World-class educational opportunities'
+                      }
+                    </p>
                   </div>
                 </div>
               </div>
@@ -653,15 +905,26 @@ export default function CountryDashboard() {
 
           {/* Additional Reasons Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
-            {countryData.reasons.slice(1).map((reason, index) => (
-              <div key={index} className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                  <i className={`${reason.icon} text-blue-600 text-xl`}></i>
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3">{reason.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{reason.description}</p>
-              </div>
-            ))}
+            {countryCode === 'australia' 
+              ? countryData.tabs?.slice(1, 5).map((tab: any, index: number) => (
+                  <div key={tab.id} className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                      <i className="fas fa-star text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-3">{tab.content?.title || tab.title}</h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">{tab.content?.description || ''}</p>
+                  </div>
+                ))
+              : countryData.reasons?.slice(1).map((reason: any, index: number) => (
+                  <div key={index} className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                      <i className={`${reason.icon} text-blue-600 text-xl`}></i>
+                    </div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-3">{reason.title}</h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">{reason.description}</p>
+                  </div>
+                ))
+            }
           </div>
         </div>
       </section>
@@ -671,9 +934,12 @@ export default function CountryDashboard() {
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-3xl font-bold text-gray-900">
-              {language.code === 'fa' 
-                ? `برخی از برنامه‌های برتر تحصیلی ${countryData.name}`
-                : `Explore Some of ${countryData.name}'s Top Study Programs`
+              {countryCode === 'australia' 
+                ? (language.code === 'fa' ? 'برخی از برنامه‌های برتر تحصیلی استرالیا' : 'Explore Featured Australian Study Programs')
+                : (language.code === 'fa' 
+                  ? `برخی از برنامه‌های برتر تحصیلی ${countryData.name || ''}`
+                  : `Explore Some of ${countryData.name || ''}'s Top Study Programs`
+                )
               }
             </h2>
             <button 
@@ -686,11 +952,11 @@ export default function CountryDashboard() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {countryData.topPrograms.map((program, index) => (
+            {(countryCode === 'australia' ? countryData.programs : countryData.topPrograms)?.map((program: any, index: number) => (
               <div key={index} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
                 <img 
-                  src={program.image}
-                  alt={program.title}
+                  src={program.image || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=200&fit=crop'}
+                  alt={program.title || program.degree || 'University Program'}
                   className="w-full h-48 object-cover"
                 />
                 <div className="p-6">
@@ -702,8 +968,18 @@ export default function CountryDashboard() {
                       {program.level}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">{program.title}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{program.description}</p>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
+                    {countryCode === 'australia' 
+                      ? program.degree || program.title
+                      : program.title
+                    }
+                  </h3>
+                  <p className="text-gray-600 text-sm mb-4">
+                    {countryCode === 'australia' 
+                      ? program.university
+                      : program.description
+                    }
+                  </p>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-500">{program.duration}</span>
                     <button className="text-blue-600 font-medium text-sm hover:text-blue-700">
@@ -832,7 +1108,62 @@ export default function CountryDashboard() {
         </div>
       </section>
 
-      {/* Student Visa Section */}
+      {/* Australian Work Permissions Section */}
+      {countryCode === 'australia' && (
+        <section className="py-16 px-6 md:px-12 bg-gray-50">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=400&fit=crop"
+                  alt="Students working in Australia"
+                  className="rounded-2xl shadow-lg w-full h-80 object-cover"
+                />
+              </div>
+
+              <div className="space-y-6">
+                <h2 className="text-3xl font-bold text-gray-900">
+                  {language.code === 'fa' ? 'در حین تحصیل و پس از فارغ‌التحصیلی کار کنید' : 'Work While Studying and After Graduation'}
+                </h2>
+                <p className="text-lg text-gray-600 leading-relaxed">
+                  {language.code === 'fa'
+                    ? 'برای اکثر دانشجویان بین‌المللی، تحصیل عالی در خارج از کشور پله‌ای به سوی یک شغل هیجان‌انگیز مادام‌العمر است. خوشبختانه، استرالیا قوانین سخاوتمندانه کار در حین تحصیل ارائه می‌دهد.'
+                    : 'For most international students, a great education abroad is a stepping stone to an exciting lifelong career. Thankfully, Australia offers generous work-while-studying rules to help you fund your studies and build connections.'
+                  }
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-6">
+                  <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                    <div className="text-center">
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">
+                        {language.code === 'fa' ? 'کار در حین تحصیل' : 'Work While Studying'}
+                      </h3>
+                      <div className="text-3xl font-bold text-blue-600 mb-2">48</div>
+                      <p className="text-gray-600">
+                        {language.code === 'fa' ? 'ساعت هر ۲ هفته' : 'Hrs every 2 weeks'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                    <div className="text-center">
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">
+                        {language.code === 'fa' ? 'کار پس از تحصیل' : 'Work After Study'}
+                      </h3>
+                      <div className="text-3xl font-bold text-blue-600 mb-2">1-3</div>
+                      <p className="text-gray-600">
+                        {language.code === 'fa' ? 'سال' : 'Years'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* English Proficiency Section */}
       <section className="py-16 px-6 md:px-12 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6">{countryData.languageSection.title}</h2>
@@ -852,6 +1183,68 @@ export default function CountryDashboard() {
           </div>
         </div>
       </section>
+
+      {/* Student Visa Section - Australia Specific */}
+      {countryCode === 'australia' && (
+        <section className="py-16 px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-bold text-gray-900">
+                  {language.code === 'fa' ? 'دریافت ویزای دانشجویی استرالیا' : 'Getting an Australian Student Visa'}
+                </h2>
+                <p className="text-lg text-gray-600 leading-relaxed">
+                  {language.code === 'fa'
+                    ? 'دانشجویان بین‌المللی برای سفر و تحصیل در استرالیا به ویزای دانشجویی (زیرکلاس ۵۰۰) نیاز دارند.'
+                    : 'International students need a student visa (Subclass 500) to travel to and study in Australia.'
+                  }
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  {language.code === 'fa'
+                    ? 'برای درخواست، شما درخواست ویزای دانشجویی خود را به صورت آنلاین از طریق سیستم ImmiAccount دولت استرالیا ارسال خواهید کرد. شما فقط می‌توانید پس از ثبت نام در یک دوره تحصیلی، پرداخت سپرده ثبت نام و دریافت تأییدیه الکترونیکی ثبت نام (eCoE) برای ویزای دانشجویی استرالیایی خود درخواست دهید.'
+                    : 'To apply, you\'ll submit your student visa application online through the Australian Government\'s ImmiAccount system. You can only apply for your Australian student visa after enrolling in a course of study, paying your enrollment deposit, and receiving your Electronic Confirmation of Enrollment (eCoE).'
+                  }
+                </p>
+                
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                      <i className="fas fa-check text-green-600 text-sm"></i>
+                    </div>
+                    <span className="text-gray-700">
+                      {language.code === 'fa' ? 'ویزای دانشجویی (زیرکلاس ۵۰۰)' : 'Student Visa (Subclass 500)'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                      <i className="fas fa-check text-green-600 text-sm"></i>
+                    </div>
+                    <span className="text-gray-700">
+                      {language.code === 'fa' ? 'تأییدیه الکترونیکی ثبت نام (eCoE)' : 'Electronic Confirmation of Enrollment (eCoE)'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                      <i className="fas fa-check text-green-600 text-sm"></i>
+                    </div>
+                    <span className="text-gray-700">
+                      {language.code === 'fa' ? 'درخواست آنلاین از طریق ImmiAccount' : 'Online application through ImmiAccount'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop"
+                  alt="Australian student visa"
+                  className="rounded-2xl shadow-lg w-full h-80 object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Work Study Section */}
       <section className="py-16 px-6 md:px-12">
@@ -968,10 +1361,15 @@ export default function CountryDashboard() {
       <section className="py-16 px-6 md:px-12 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            {language.code === 'fa' 
-              ? 'در کانادا تحصیل کنید و رویاهایتان را محقق سازید'
-              : 'Study in Canada and Achieve Your Dreams'
-            }
+            {countryCode === 'australia' ? (
+              language.code === 'fa' 
+                ? 'در استرالیا تحصیل کنید و رویاهایتان را محقق سازید'
+                : 'Study in Australia and Achieve Your Dreams'
+            ) : (
+              language.code === 'fa' 
+                ? 'در کانادا تحصیل کنید و رویاهایتان را محقق سازید'
+                : 'Study in Canada and Achieve Your Dreams'
+            )}
           </h2>
           <p className="text-xl mb-8 opacity-90">
             {language.code === 'fa' 

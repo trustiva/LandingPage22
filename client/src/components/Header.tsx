@@ -32,7 +32,47 @@ export default function Header() {
             <button onClick={() => setLocation('/studyabroad')} className="header-link text-gray-700 hover:text-blue-600 font-medium">
               {language.code === 'fa' ? 'تحصیل در خارج' : 'Study Abroad'}
             </button>
-            <button onClick={() => setLocation('/countries')} className="header-link text-gray-700 hover:text-blue-600 font-medium">{content.servicesLink}</button>
+            
+            {/* Countries Dropdown */}
+            <div className="relative group">
+              <button className="header-link text-gray-700 hover:text-blue-600 font-medium flex items-center gap-1">
+                {content.servicesLink}
+                <i className="fas fa-chevron-down text-xs"></i>
+              </button>
+              <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="p-2">
+                  <button 
+                    onClick={() => setLocation('/country/australia')}
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center gap-3"
+                  >
+                    <img src="https://flagcdn.com/w20/au.png" alt="Australia" className="w-5 h-3 rounded object-cover" />
+                    <span className="text-gray-700">{language.code === 'fa' ? 'استرالیا' : 'Australia'}</span>
+                  </button>
+                  <button 
+                    onClick={() => setLocation('/country/canada')}
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center gap-3"
+                  >
+                    <img src="https://flagcdn.com/w20/ca.png" alt="Canada" className="w-5 h-3 rounded object-cover" />
+                    <span className="text-gray-700">{language.code === 'fa' ? 'کانادا' : 'Canada'}</span>
+                  </button>
+                  <button 
+                    onClick={() => setLocation('/country/germany')}
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center gap-3"
+                  >
+                    <img src="https://flagcdn.com/w20/de.png" alt="Germany" className="w-5 h-3 rounded object-cover" />
+                    <span className="text-gray-700">{language.code === 'fa' ? 'آلمان' : 'Germany'}</span>
+                  </button>
+                  <div className="border-t border-gray-100 my-1"></div>
+                  <button 
+                    onClick={() => setLocation('/countries')}
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-blue-50 text-blue-600 font-medium"
+                  >
+                    {language.code === 'fa' ? 'مشاهده همه کشورها' : 'View All Countries'}
+                  </button>
+                </div>
+              </div>
+            </div>
+            
             <a href="#" className="header-link text-gray-700 hover:text-blue-600 font-medium">{content.contactLink}</a>
           </nav>
           

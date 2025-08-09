@@ -12,9 +12,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
+  // Mock login for testing (temporary)
+  app.get('/api/mock-login', async (req, res) => {
+    const mockUser = {
+      id: 'mock-user-123',
+      email: 'test@example.com',
+      firstName: 'Test',
+      lastName: 'User',
+      profileImageUrl: 'https://via.placeholder.com/150',
+      citizenship: 'iranian',
+      preferredLanguage: 'en'
+    };
+    
+    req.session.user = mockUser;
+    res.redirect('/');
+  });
+
+  // Mock logout
+  app.get('/api/mock-logout', async (req, res) => {
+    req.session.destroy(() => {
+      res.redirect('/');
+    });
+  });
+
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
+      // Check for mock session first
+      if (req.session?.user) {
+        return res.json(req.session.user);
+      }
+
+      // Check for real authentication
+      if (!req.isAuthenticated() || !req.user?.claims?.sub) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
       res.json(user);

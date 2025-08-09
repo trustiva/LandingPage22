@@ -98,13 +98,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
+    // Remove phone field if it exists to avoid database error
+    const { phone, ...cleanUserData } = userData as any;
+    
     const [user] = await db
       .insert(users)
-      .values(userData)
+      .values(cleanUserData)
       .onConflictDoUpdate({
         target: users.id,
         set: {
-          ...userData,
+          ...cleanUserData,
           updatedAt: new Date(),
         },
       })

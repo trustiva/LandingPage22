@@ -1,0 +1,182 @@
+Based on the **Purchase Section** you want to clone for Persian users, I'll provide the necessary prompts and structure. This will include displaying account balances, order history, and the ability to filter the order history by date and amount.
+
+Here’s how you can set it up for Persian users:
+
+---
+
+### **AI Prompt to Clone the Purchase Section for Persian Users**
+
+```json
+{
+  "page": "Purchases",
+  "layout": {
+    "header": {
+      "style": "background-color: #0072D2; padding: 15px; color: white; font-family: 'Vazir', sans-serif;",
+      "content": {
+        "logo": "ApplyBoard (Persian Version)",
+        "navigation": ["Home", "Profile", "Applications", "Payments", "Logout"]
+      }
+    },
+    "main": {
+      "style": "padding: 20px; font-family: 'Vazir', sans-serif;",
+      "sections": [
+        {
+          "type": "account-balances",
+          "style": "background-color: #FFFFFF; padding: 20px; border-radius: 8px; margin-bottom: 20px;",
+          "content": {
+            "title": "موجودی حساب",
+            "balances": [
+              {"currency": "دلار آمریکا", "amount": "$0.00", "description": "ApplyCredits"}
+            ]
+          }
+        },
+        {
+          "type": "order-history",
+          "style": "background-color: #F8F8F8; padding: 20px; border-radius: 8px;",
+          "content": {
+            "title": "تاریخچه سفارشات",
+            "filters": {
+              "search_order_id": "جستجو بر اساس شماره سفارش",
+              "from_date": "از تاریخ",
+              "to_date": "تا تاریخ",
+              "min_amount": "حداقل مبلغ",
+              "max_amount": "حداکثر مبلغ"
+            },
+            "table": {
+              "columns": ["تاریخ", "توضیحات", "مقدار"],
+              "rows": [
+                {"date": "2025-06-01", "description": "خرید ApplyCredits", "amount": "$100.00"},
+                {"date": "2025-06-15", "description": "پرداخت درخواست پذیرش", "amount": "$50.00"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "footer": {
+      "style": "background-color: #f4f4f4; padding: 20px; text-align: center;",
+      "content": {
+        "legal_info": "© 2025 ApplyBoard | Legal | Privacy Policy | Terms & Conditions",
+        "social_media": ["email", "instagram", "facebook", "linkedin"]
+      }
+    }
+  }
+}
+```
+
+### **Explanation of the Prompt:**
+
+* **Account Balances Section**:
+
+  * Displays the user's balance for **ApplyCredits** in **USD** (can be adjusted to other currencies if needed).
+  * The amount is shown as `$0.00` for now, but this would be dynamically updated based on the user’s account balance.
+
+* **Order History Section**:
+
+  * **Filters**: Allows the user to search by **Order ID**, filter by **Date Range** (From Date - To Date), and filter by **Minimum** and **Maximum Amount**.
+  * **Table**: Lists the order history with columns for **Date**, **Description**, and **Amount**. Sample rows are provided, such as purchases for **ApplyCredits** or **Application Payment**.
+
+* **Footer**:
+
+  * Contains legal and privacy policy links, plus social media buttons (email, Instagram, Facebook, LinkedIn).
+
+---
+
+### **Step 2: Front-End Data Display for the Purchase Section**
+
+This is an example of how to structure the HTML layout for the **Purchases** page:
+
+```html
+<!-- Account Balances Section -->
+<div class="account-balances">
+  <h2>موجودی حساب</h2>
+  <div>
+    <p>ApplyCredits: <strong>$0.00 USD</strong></p>
+  </div>
+</div>
+
+<!-- Order History Section -->
+<div class="order-history">
+  <h2>تاریخچه سفارشات</h2>
+
+  <!-- Search and Filter Controls -->
+  <div class="filters">
+    <input type="text" id="search_order_id" placeholder="جستجو بر اساس شماره سفارش" />
+    <input type="date" id="from_date" />
+    <input type="date" id="to_date" />
+    <input type="number" id="min_amount" placeholder="حداقل مبلغ" />
+    <input type="number" id="max_amount" placeholder="حداکثر مبلغ" />
+  </div>
+
+  <!-- Order History Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>تاریخ</th>
+        <th>توضیحات</th>
+        <th>مقدار</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2025-06-01</td>
+        <td>خرید ApplyCredits</td>
+        <td>$100.00</td>
+      </tr>
+      <tr>
+        <td>2025-06-15</td>
+        <td>پرداخت درخواست پذیرش</td>
+        <td>$50.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+### **Step 3: Back-End Data Handling**
+
+1. **Database Schema**: To track order history, you’ll need a database table to store orders, their status, descriptions, and amounts.
+   Example of order data schema:
+
+```json
+{
+  "order_id": "123456",
+  "date": "2025-06-01",
+  "description": "خرید ApplyCredits",
+  "amount": "$100.00",
+  "currency": "USD",
+  "status": "Completed"
+}
+```
+
+2. **Filters and Pagination**:
+
+   * On the back-end, implement logic to filter and paginate orders by **Order ID**, **Date Range**, and **Amount**.
+   * Example API endpoint to fetch order history:
+
+```javascript
+GET /orders?user_id=12345&from_date=2025-06-01&to_date=2025-06-30&min_amount=50&max_amount=200
+```
+
+---
+
+### **Step 4: Payment Integration (Optional for Iranian Users)**
+
+To handle payments for **ApplyCredits** or application payments (if Iranian users are paying via crypto or other local methods):
+
+1. **Crypto Payment Gateway**: You could integrate a crypto payment method like **CoinPayments**, **BitPay**, or **CoinGate** for processing payments.
+2. **Order Payment Process**: Once the payment is successful, update the order status in the database to reflect the payment.
+
+---
+
+### **Step 5: Testing and Deployment**
+
+* **Test the filtering**: Ensure that filters (search, date, amount) work properly and return the correct order history.
+* **Currency Support**: If needed, make sure the system can handle multiple currencies (e.g., Iranian Rial) and display them properly in the front-end.
+* **Responsive Design**: Ensure the page is responsive and works well on mobile devices, especially considering RTL (Right-to-Left) layout for Persian users.
+
+---
+
+### **Final Thoughts**:
+
+This solution replicates the **Purchases** page for Persian users, allowing them to check their account balances and order history with filtering options. If you need more detailed assistance with back-end setup or integrations, feel free to ask!

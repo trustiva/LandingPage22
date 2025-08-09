@@ -232,6 +232,79 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Cryptocurrency payment and purchase routes
+  app.get("/api/account-balances/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const balances = await storage.getUserAccountBalances(userId);
+      res.json(balances);
+    } catch (error) {
+      console.error("Error fetching account balances:", error);
+      res.status(500).json({ message: "Failed to fetch account balances" });
+    }
+  });
+
+  app.get("/api/purchase-history/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const { fromDate, toDate, minAmount, maxAmount, page = 1, limit = 50 } = req.query;
+      
+      const purchaseHistory = await storage.getUserPurchaseHistory(userId, {
+        fromDate: fromDate as string,
+        toDate: toDate as string,
+        minAmount: minAmount ? parseFloat(minAmount as string) : undefined,
+        maxAmount: maxAmount ? parseFloat(maxAmount as string) : undefined,
+        page: parseInt(page as string),
+        limit: parseInt(limit as string)
+      });
+      
+      res.json(purchaseHistory);
+    } catch (error) {
+      console.error("Error fetching purchase history:", error);
+      res.status(500).json({ message: "Failed to fetch purchase history" });
+    }
+  });
+
+  app.post("/api/cryptocurrency-payment", async (req, res) => {
+    try {
+      const paymentData = req.body;
+      
+      // Auto-detect Iranian users for cryptocurrency payment processing
+      if (paymentData.countryOfCitizenship === 'Iran' || paymentData.isIranianUser) {
+        paymentData.preferredPaymentMethod = 'cryptocurrency';
+        paymentData.bypassTraditionalBanking = true;
+      }
+      
+      const paymentResult = await storage.processCryptocurrencyPayment(paymentData);
+      res.json(paymentResult);
+    } catch (error) {
+      console.error("Error processing cryptocurrency payment:", error);
+      res.status(500).json({ message: "Failed to process cryptocurrency payment" });
+    }
+  });
+
+  app.get("/api/crypto-wallet-address/:cryptoType", async (req, res) => {
+    try {
+      const { cryptoType } = req.params;
+      const { amount, orderId } = req.query;
+      
+      // Generate or retrieve wallet address for Iranian users
+      const walletInfo = await storage.generateCryptoWalletAddress(
+        cryptoType as 'bitcoin' | 'ethereum' | 'usdt',
+        {
+          amount: parseFloat(amount as string),
+          orderId: orderId as string,
+          isIranianPayment: true
+        }
+      );
+      
+      res.json(walletInfo);
+    } catch (error) {
+      console.error("Error generating crypto wallet address:", error);
+      res.status(500).json({ message: "Failed to generate wallet address" });
+    }
+  });
+
   // Seed database with sample data
   app.post('/api/seed-database', async (req, res) => {
     try {

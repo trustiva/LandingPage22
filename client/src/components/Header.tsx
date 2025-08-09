@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useLocation } from 'wouter';
 import { useLanguage } from '../hooks/useLanguage';
 
 export default function Header() {
-  const { content, switchLanguage } = useLanguage();
+  const { content, switchLanguage, language } = useLanguage();
+  const [, setLocation] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
@@ -26,8 +28,11 @@ export default function Header() {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-8 space-x-reverse">
           <nav className="flex space-x-6 space-x-reverse">
-            <a href="#" className="header-link text-gray-700 hover:text-blue-600 font-medium">{content.homeLink}</a>
-            <a href="#" className="header-link text-gray-700 hover:text-blue-600 font-medium">{content.servicesLink}</a>
+            <button onClick={() => setLocation('/')} className="header-link text-gray-700 hover:text-blue-600 font-medium">{content.homeLink}</button>
+            <button onClick={() => setLocation('/studyabroad')} className="header-link text-gray-700 hover:text-blue-600 font-medium">
+              {language.code === 'fa' ? 'تحصیل در خارج' : 'Study Abroad'}
+            </button>
+            <button onClick={() => setLocation('/countries')} className="header-link text-gray-700 hover:text-blue-600 font-medium">{content.servicesLink}</button>
             <a href="#" className="header-link text-gray-700 hover:text-blue-600 font-medium">{content.contactLink}</a>
           </nav>
           
@@ -49,8 +54,11 @@ export default function Header() {
       {/* Mobile Menu */}
       <div className={`mobile-menu absolute top-full left-6 right-6 bg-white rounded-2xl shadow-xl border border-gray-100 mt-4 p-6 md:hidden ${isMobileMenuOpen ? 'active' : ''}`}>
         <nav className="flex flex-col space-y-4 mb-6">
-          <a href="#" className="text-gray-700 hover:text-blue-600 font-medium py-2">{content.homeLink}</a>
-          <a href="#" className="text-gray-700 hover:text-blue-600 font-medium py-2">{content.servicesLink}</a>
+          <button onClick={() => setLocation('/')} className="text-gray-700 hover:text-blue-600 font-medium py-2 text-left">{content.homeLink}</button>
+          <button onClick={() => setLocation('/studyabroad')} className="text-gray-700 hover:text-blue-600 font-medium py-2 text-left">
+            {language.code === 'fa' ? 'تحصیل در خارج' : 'Study Abroad'}
+          </button>
+          <button onClick={() => setLocation('/countries')} className="text-gray-700 hover:text-blue-600 font-medium py-2 text-left">{content.servicesLink}</button>
           <a href="#" className="text-gray-700 hover:text-blue-600 font-medium py-2">{content.contactLink}</a>
         </nav>
         <button 

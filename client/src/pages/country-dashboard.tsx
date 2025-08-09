@@ -73,10 +73,205 @@ export default function CountryDashboard() {
   const { language } = useLanguage();
   const [selectedCountry, setSelectedCountry] = useState('');
   
-  const countryCode = params.country || 'germany';
+  const countryCode = params.country || 'canada';
 
   const countryData = useMemo(() => {
     const data: Record<string, CountryInfo> = {
+      canada: {
+        name: language.code === 'fa' ? 'کانادا' : 'Canada',
+        flag: 'https://flagcdn.com/w160/ca.png',
+        heroTitle: language.code === 'fa' 
+          ? 'سفر تحصیلی شما به کانادا از اینجا شروع می‌شود'
+          : 'Your Journey to Study in Canada Starts Here',
+        heroSubtitle: language.code === 'fa'
+          ? 'کانادا ممکن است انتخاب اول شما برای تحصیل در خارج باشد به دلایل زیادی: تعالی آکادمیک، شهریه مقرون‌به‌صرفه، گزینه‌های کاری پس از تحصیل قابل اعتماد، سیاست‌های حمایتی از مهاجرت و خیلی بیشتر.'
+          : 'Canada might be your top study abroad choice for so many reasons: academic excellence, affordable tuition, reliable post-study work options, pro-immigration policies—and much more.',
+        heroDescription: language.code === 'fa'
+          ? 'همه چیز درباره کانادا و نحوه شروع سفر تحصیلی‌تان را در این صفحه بیاموزید.'
+          : 'Learn all about Canada, and how to begin your study journey there, with the information on this page.',
+        heroImage: 'https://images.unsplash.com/photo-1503614472-8c93d56cd601?w=600&h=400&fit=crop',
+        studentImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
+        reasons: [
+          {
+            title: language.code === 'fa' ? 'تحصیل با کیفیت جهانی معتبر' : 'Get a Globally Respected Education',
+            description: language.code === 'fa'
+              ? 'کانادا کشوری بزرگ است و بسیاری از کالج‌ها، دانشگاه‌ها و موسسات معتبر آن در سراسر جهان به دلیل کیفیت و نوآوری شناخته شده‌اند. فارغ‌التحصیلان بهترین موسسات آکادمیک کانادا دارای مهارت عمیق، متعهد و مورد تقاضا توسط کارفرمایان برتر در همه صنایع محسوب می‌شوند.'
+              : 'Canada\'s a huge country, and its many prestigious colleges, universities, and institutes are recognized around the world for their quality and innovation. Graduates from Canada\'s best academic institutions are considered to be deeply skilled, committed, and in demand by top employers across every industry.',
+            icon: 'fas fa-globe'
+          },
+          {
+            title: language.code === 'fa' ? 'فرصت‌های بزرگ در شهرهای کوچک' : 'Find Big Opportunities in Small Cities',
+            description: language.code === 'fa'
+              ? 'بزرگ‌ترین شهرهای کانادا شامل ونکوور، مونترال و تورنتو، فرصت‌های آموزشی و شغلی استثنایی برای دانشجویان جاه‌طلب ارائه می‌دهند. با این حال، کانادا فراتر از تجربه شهرهای بزرگ، چیزهای بیشتری برای ارائه دارد.'
+              : 'Canada\'s biggest cities, including Vancouver, Montreal, and Toronto, offer exceptional education and career opportunities for ambitious students. However, Canada has so much more to offer beyond the big city experience.',
+            icon: 'fas fa-city'
+          },
+          {
+            title: language.code === 'fa' ? 'کار در حین تحصیل و پس از فارغ‌التحصیلی' : 'Work While Studying and After Graduating',
+            description: language.code === 'fa'
+              ? 'برای اکثر دانشجویان بین‌المللی، تحصیلات عالی در خارج پله‌ای برای حرفه‌ای هیجان‌انگیز در طول زندگی است. کانادا این کار را آسان می‌کند، با قوانین سخاوتمندانه کار در حین تحصیل تا به شما کمک کند تحصیلاتتان را تأمین مالی کنید و ارتباطات بسازید.'
+              : 'For most international students, a great education abroad is a stepping stone to an exciting lifelong career. Canada makes that easy, with generous work-while-studying rules to help you fund your studies and build connections.',
+            icon: 'fas fa-briefcase'
+          },
+          {
+            title: language.code === 'fa' ? 'لذت بردن از کیفیت زندگی بالا' : 'Enjoy a High Quality of Life',
+            description: language.code === 'fa'
+              ? 'در سال ۲۰۲۳، یو اس نیوز اند ورلد ریپورت کانادا را چهارمین کشور جهان از نظر کیفیت آموزش رتبه‌بندی کرد. اما این رتبه‌بندی‌ها فقط منعکس‌کننده پردیس‌های استثنایی، برنامه‌های ارائه شده و کادر آموزشی کشور نیست.'
+              : 'In 2023, U.S. News and World Report ranked Canada fourth in the world for its quality of education. But those rankings don\'t just reflect the country\'s many exceptional campuses, program offerings, and teaching staff.',
+            icon: 'fas fa-heart'
+          },
+          {
+            title: language.code === 'fa' ? 'پیوستن به جامعه‌ای امن و پذیرا' : 'Join a Safe and Welcoming Community',
+            description: language.code === 'fa'
+              ? 'کانادا به خاطر زیبایی طبیعی، شهرهای چندفرهنگی و مردم دوستانه‌اش مشهور است! در دومین کشور بزرگ جهان، چیزی برای همه وجود دارد.'
+              : 'Canada is famous for its natural beauty, multicultural cities, and friendly people! There\'s something for everyone in the world\'s second largest country.',
+            icon: 'fas fa-users'
+          }
+        ],
+        topPrograms: [
+          {
+            title: language.code === 'fa' ? 'کارشناسی علوم مهندسی - مهندسی مکانیک' : 'Bachelor of Engineering Science - Mechanical Engineering (Co-op)',
+            category: language.code === 'fa' ? 'مهندسی' : 'Engineering',
+            image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=250&fit=crop',
+            description: language.code === 'fa' ? 'دانشگاه وسترن' : 'Western University',
+            duration: language.code === 'fa' ? '۴ سال' : '4 years',
+            level: language.code === 'fa' ? 'کارشناسی' : 'Bachelors'
+          },
+          {
+            title: language.code === 'fa' ? 'کارشناسی ارشد مدیریت بازرگانی (MBA)' : 'Master of Business Administration (MBA)',
+            category: language.code === 'fa' ? 'کسب و کار' : 'Business',
+            image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=250&fit=crop',
+            description: language.code === 'fa' ? 'دانشگاه لیک‌هد' : 'Lakehead University',
+            duration: language.code === 'fa' ? '۲ سال' : '2 years',
+            level: language.code === 'fa' ? 'کارشناسی ارشد' : 'Masters'
+          },
+          {
+            title: language.code === 'fa' ? 'کارشناسی علوم - زیست‌شناسی پزشکی' : 'Bachelor of Science - Biomedical Biology',
+            category: language.code === 'fa' ? 'علوم زیستی' : 'Life Sciences',
+            image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=250&fit=crop',
+            description: language.code === 'fa' ? 'دانشگاه لورنتین' : 'Laurentian University',
+            duration: language.code === 'fa' ? '۴ سال' : '4 years',
+            level: language.code === 'fa' ? 'کارشناسی' : 'Bachelors'
+          }
+        ],
+        testimonials: [
+          {
+            name: language.code === 'fa' ? 'محمد حسینی' : 'Mohammad Hosseini',
+            program: language.code === 'fa' ? 'علوم کامپیوتر' : 'Computer Science',
+            university: language.code === 'fa' ? 'دانشگاه تورنتو' : 'University of Toronto',
+            quote: language.code === 'fa'
+              ? 'تحصیل در کانادا تجربه‌ای فوق‌العاده بود. کیفیت آموزش بالا، محیط چندفرهنگی و فرصت‌های شغلی عالی پس از فارغ‌التحصیلی.'
+              : 'Studying in Canada was an amazing experience. High quality education, multicultural environment and excellent job opportunities after graduation.',
+            image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop',
+            rating: 5,
+            country: language.code === 'fa' ? 'ایران' : 'Iran'
+          },
+          {
+            name: language.code === 'fa' ? 'زهرا کریمی' : 'Zahra Karimi',
+            program: language.code === 'fa' ? 'مدیریت بازرگانی' : 'Business Administration',
+            university: language.code === 'fa' ? 'دانشگاه مک‌گیل' : 'McGill University',
+            quote: language.code === 'fa'
+              ? 'کانادا کشوری امن و پذیرا است. سیستم آموزشی عالی و امکان کار پس از تحصیل، آن را به بهترین انتخاب برای تحصیل تبدیل کرده است.'
+              : 'Canada is a safe and welcoming country. Excellent education system and post-graduation work opportunities make it the best choice for education.',
+            image: 'https://images.unsplash.com/photo-1494790108755-2616b612b977?w=100&h=100&fit=crop',
+            rating: 5,
+            country: language.code === 'fa' ? 'ایران' : 'Iran'
+          }
+        ],
+        languageSection: {
+          title: language.code === 'fa' ? 'دریافت ویزای دانشجویی کانادا' : 'Getting a Canadian Student Visa',
+          description: language.code === 'fa'
+            ? 'برای تحصیل در کانادا، باید برای مجوز تحصیل خود درخواست دهید که اغلب ویزای دانشجویی نامیده می‌شود. تنها پس از پذیرش توسط یک موسسه یادگیری تعیین شده می‌توانید برای مجوز تحصیل خود درخواست دهید.'
+            : 'To study in Canada, you\'ll need to apply for your study permit, often called a student visa. You can only apply for your study permit after you\'ve been accepted by a Designated Learning Institution.',
+          benefits: language.code === 'fa'
+            ? [
+              'مجوز تحصیل پس از پذیرش دانشگاه',
+              'مجوز کار پس از فارغ‌التحصیلی (PGWP)',
+              'امکان همراهی خانواده',
+              'مسیر به اقامت دائم'
+            ]
+            : [
+              'Study permit after university acceptance',
+              'Post-Graduation Work Permit (PGWP)',
+              'Family accompaniment possible',
+              'Path to permanent residency'
+            ]
+        },
+        workStudySection: {
+          title: language.code === 'fa' ? 'کار در حین تحصیل و پس از فارغ‌التحصیلی' : 'Work While Studying and After Graduating',
+          description: language.code === 'fa'
+            ? 'کانادا قوانین سخاوتمندانه کار در حین تحصیل دارد تا به شما کمک کند تحصیلاتتان را تأمین مالی کنید. مجوز کار پس از فارغ‌التحصیلی معروف کانادا (PGWP) به شما اجازه می‌دهد تا ۳ سال در کشور بمانید و کار کنید.'
+            : 'Canada has generous work-while-studying rules to help you fund your studies. Canada\'s famous Post-Graduation Work Permit (PGWP) can enable you to stay in the country and work for up to three years.',
+          benefits: language.code === 'fa'
+            ? [
+              '۲۰ ساعت کار در هفته حین تحصیل',
+              'کار تمام‌وقت در تعطیلات',
+              'مجوز کار پس از فارغ‌التحصیلی تا ۳ سال',
+              'امکان کار در هر نقطه کانادا'
+            ]
+            : [
+              '20 hours work per week during studies',
+              'Full-time work during holidays',
+              'Post-graduation work permit up to 3 years',
+              'Can work anywhere in Canada'
+            ]
+        },
+        facts: [
+          {
+            title: language.code === 'fa' ? 'چهارمین کشور جهان از نظر کیفیت آموزش' : 'Fourth in the World for Education Quality',
+            description: language.code === 'fa'
+              ? 'در سال ۲۰۲۳، یو اس نیوز اند ورلد ریپورت کانادا را چهارمین کشور جهان از نظر کیفیت آموزش رتبه‌بندی کرد.'
+              : 'In 2023, U.S. News and World Report ranked Canada fourth in the world for its quality of education.'
+          },
+          {
+            title: language.code === 'fa' ? 'برنامه مهاجرت جوامع روستایی' : 'Rural Community Immigration Pilot',
+            description: language.code === 'fa'
+              ? 'دولت کانادا از طریق برنامه مهاجرت جوامع روستایی به کارگران ماهر و فارغ‌التحصیلان بین‌المللی کمک می‌کند تا در شهرهای کوچک در حال توسعه کانادا سکونت کنند.'
+              : 'The Canadian Government\'s Rural Community Immigration Pilot helps skilled trades workers and international student grads settle in Canada\'s smaller developing cities.'
+          }
+        ],
+        tuitionSection: {
+          title: language.code === 'fa' ? 'هزینه‌های تحصیل کانادا' : 'Canada Tuition Fees',
+          description: language.code === 'fa'
+            ? 'کانادا یکی از مقاصد مقرون‌به‌صرفه‌ترین برای تحصیل در خارج است. هزینه‌ها بسته به نوع موسسه و رشته تحصیلی متفاوت است.'
+            : 'Canada is one of the most affordable destinations for studying abroad. Costs vary depending on the type of institution and field of study.',
+          ranges: [
+            {
+              level: language.code === 'fa' ? 'کالج‌های عمومی' : 'Public Colleges',
+              cost: language.code === 'fa' ? '۱۲,۰۰۰ - ۲۵,۰۰۰ دلار کانادا در سال' : 'CAD $12,000 - $25,000 per year'
+            },
+            {
+              level: language.code === 'fa' ? 'دانشگاه‌های عمومی (کارشناسی)' : 'Public Universities (Bachelor)',
+              cost: language.code === 'fa' ? '۲۰,۰۰۰ - ۴۰,۰۰۰ دلار کانادا در سال' : 'CAD $20,000 - $40,000 per year'
+            },
+            {
+              level: language.code === 'fa' ? 'دانشگاه‌های عمومی (کارشناسی ارشد)' : 'Public Universities (Master)',
+              cost: language.code === 'fa' ? '۱۵,۰۰۰ - ۵۰,۰۰۰ دلار کانادا در سال' : 'CAD $15,000 - $50,000 per year'
+            }
+          ]
+        },
+        communitySection: {
+          title: language.code === 'fa' ? 'پیوستن به جامعه‌ای امن و پذیرا' : 'Join a Safe and Welcoming Community',
+          description: language.code === 'fa'
+            ? 'کانادا به خاطر زیبایی طبیعی، شهرهای چندفرهنگی و مردم دوستانه‌اش مشهور است! در سراسر کانادا، مهم نیست کجا به پایان برسید، جوامع امن و پرجنب‌وجوشی خواهید یافت که تنوع را جشن می‌گیرند و پر از مردم مهربان و پذیرا هستند.'
+            : 'Canada is famous for its natural beauty, multicultural cities, and friendly people! Across Canada, no matter where you end up, you\'ll find safe and vibrant communities that celebrate diversity and are full of caring, welcoming people.',
+          features: language.code === 'fa'
+            ? [
+              'بریتیش کلمبیای زیبا در ساحل غربی',
+              'کوه‌های خیره‌کننده راکی کانادا',
+              'جوامع در حال رشد در مناطق وسط و شمال',
+              'فرهنگ و فرصت در کبک یا انتاریو',
+              'سبک زندگی راحت در استان‌های دریایی اقیانوس اطلس'
+            ]
+            : [
+              'Beautiful British Columbia on the west coast',
+              'The breathtaking Canadian Rockies',
+              'Growing communities in the Prairies and the North',
+              'Culture and opportunity in Quebec or Ontario',
+              'Laid-back lifestyles in the Maritime Atlantic provinces'
+            ]
+        }
+      },
       germany: {
         name: language.code === 'fa' ? 'آلمان' : 'Germany',
         flag: 'https://flagcdn.com/w160/de.png',
@@ -308,48 +503,56 @@ export default function CountryDashboard() {
                 {countryData.heroSubtitle}
               </p>
 
-              {/* Search Form */}
+              {/* Search Form - ApplyBoard Style */}
               <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div className="flex items-center gap-3 mb-4">
+                  <img 
+                    src={countryData.flag}
+                    alt={countryData.name}
+                    className="w-8 h-6 rounded object-cover"
+                  />
+                  <span className="text-lg font-semibold text-gray-900">{countryData.name}</span>
+                </div>
+                
                 <form onSubmit={handleSearchSubmit} className="space-y-4">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        {language.code === 'fa' ? 'انتخاب کشور' : 'Choose Country'}
-                      </label>
-                      <select 
-                        value={selectedCountry}
-                        onChange={(e) => setSelectedCountry(e.target.value)}
-                        className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      >
-                        <option value="">
-                          {language.code === 'fa' ? 'انتخاب کنید' : 'Select'}
-                        </option>
-                        <option value="germany">{language.code === 'fa' ? 'آلمان' : 'Germany'}</option>
-                        <option value="canada">{language.code === 'fa' ? 'کانادا' : 'Canada'}</option>
-                        <option value="uk">{language.code === 'fa' ? 'انگلیس' : 'United Kingdom'}</option>
-                        <option value="australia">{language.code === 'fa' ? 'استرالیا' : 'Australia'}</option>
-                        <option value="italy">{language.code === 'fa' ? 'ایتالیا' : 'Italy'}</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        {language.code === 'fa' ? 'مقطع تحصیلی' : 'Study Level'}
-                      </label>
-                      <select className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <option>{language.code === 'fa' ? 'همه مقاطع' : 'All Levels'}</option>
-                        <option>{language.code === 'fa' ? 'کارشناسی' : 'Bachelor'}</option>
-                        <option>{language.code === 'fa' ? 'کارشناسی ارشد' : 'Master'}</option>
-                        <option>{language.code === 'fa' ? 'دکتری' : 'PhD'}</option>
-                      </select>
-                    </div>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      placeholder={language.code === 'fa' ? 'جستجوی برنامه تحصیلی...' : 'Search programs...'}
+                      className="w-full p-4 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg"
+                    />
+                    <button 
+                      type="submit"
+                      className="absolute left-3 top-1/2 transform -translate-y-1/2 bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                      <i className="fas fa-search"></i>
+                    </button>
                   </div>
-                  <button 
-                    type="submit"
-                    className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-                  >
-                    {language.code === 'fa' ? 'جستجو' : 'Search'}
-                  </button>
                 </form>
+
+                {/* Popular Searches */}
+                <div className="mt-6">
+                  <div className="flex items-center gap-2 mb-3">
+                    <i className="fas fa-fire text-orange-500"></i>
+                    <span className="text-sm font-medium text-gray-700">
+                      {language.code === 'fa' ? 'جستجوهای محبوب' : 'Popular Searches'}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      {fa: 'علوم و فناوری', en: 'STEM'},
+                      {fa: 'علوم کامپیوتر', en: 'Computer Science'},
+                      {fa: 'بهداشت و درمان', en: 'Healthcare'}
+                    ].map((search, index) => (
+                      <button
+                        key={index}
+                        className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors"
+                      >
+                        {language.code === 'fa' ? search.fa : search.en}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <div className="flex items-center gap-4 text-sm text-gray-600">
@@ -364,27 +567,27 @@ export default function CountryDashboard() {
               </div>
             </div>
 
-            {/* Right Content - Images */}
+            {/* Right Content - Canadian Images */}
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
                 <img 
-                  src={countryData.heroImage}
-                  alt={countryData.name}
+                  src="https://images.unsplash.com/photo-1503614472-8c93d56cd601?w=300&h=200&fit=crop"
+                  alt="Toronto skyline"
                   className="rounded-2xl shadow-lg w-full h-48 object-cover"
                 />
                 <img 
-                  src={countryData.studentImage}
-                  alt="Student"
+                  src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=300&h=200&fit=crop"
+                  alt="Canadian students"
                   className="rounded-2xl shadow-lg w-full h-48 object-cover mt-8"
                 />
                 <img 
-                  src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=300&h=200&fit=crop"
-                  alt="University"
+                  src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=300&h=200&fit=crop"
+                  alt="University of Toronto"
                   className="rounded-2xl shadow-lg w-full h-48 object-cover -mt-8"
                 />
                 <img 
-                  src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=300&h=200&fit=crop"
-                  alt="Students"
+                  src="https://images.unsplash.com/photo-1552168324-d612d77725e3?w=300&h=200&fit=crop"
+                  alt="Canadian landscape"
                   className="rounded-2xl shadow-lg w-full h-48 object-cover"
                 />
               </div>
@@ -577,7 +780,59 @@ export default function CountryDashboard() {
         </div>
       </section>
 
-      {/* Language Proficiency Section */}
+      {/* Opportunity Section - ApplyBoard Style */}
+      <section className="py-16 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                {language.code === 'fa' ? 'فرصت‌های بزرگ در شهرهای کوچک' : 'Find Big Opportunities in Small Cities'}
+              </h2>
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                {language.code === 'fa'
+                  ? 'بزرگ‌ترین شهرهای کانادا شامل ونکوور، مونترال و تورنتو، فرصت‌های آموزشی و شغلی استثنایی برای دانشجویان جاه‌طلب ارائه می‌دهند. با این حال، کانادا فراتر از تجربه شهرهای بزرگ، چیزهای بیشتری برای ارائه دارد.'
+                  : 'Canada\'s biggest cities, including Vancouver, Montreal, and Toronto, offer exceptional education and career opportunities for ambitious students. However, Canada has so much more to offer beyond the big city experience.'
+                }
+              </p>
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                {language.code === 'fa'
+                  ? 'کانادا جوامع کوچک و در حال رشد بی‌شماری دارد که خارج از مناطق جمعیتی اصلی قرار دارند - و این مناطق رو به رشد به فارغ‌التحصیلان دانشجویان بین‌المللی با استعداد نیاز دارند تا از اقتصادهای محلی آن‌ها حمایت کنند!'
+                  : 'Canada has countless smaller, growing communities that fall outside of major population zones—and these up-and-coming regions need talented international student graduates to support their local economies!'
+                }
+              </p>
+
+              {/* Did You Know Section */}
+              <div className="bg-blue-50 p-6 rounded-2xl border-l-4 border-blue-500">
+                <h3 className="text-lg font-bold text-blue-900 mb-3">
+                  {language.code === 'fa' ? 'آیا می‌دانستید؟' : 'Did You Know?'}
+                </h3>
+                <p className="text-blue-800 leading-relaxed mb-3">
+                  {language.code === 'fa'
+                    ? 'برنامه مهاجرت جوامع روستایی دولت کانادا به کارگران ماهر و فارغ‌التحصیلان دانشجویان بین‌المللی با تجربه کار محلی کمک می‌کند تا در یکی از شهرهای کوچک در حال توسعه کانادا سکونت کنند.'
+                    : 'The Canadian Government\'s Rural Community Immigration Pilot helps skilled trades workers and international student grads with local work experience to settle in one of Canada\'s smaller developing cities.'
+                  }
+                </p>
+                <p className="text-blue-700 italic">
+                  {language.code === 'fa'
+                    ? 'اگر از جامعه‌ای دنج و دورافتاده با کمی یخ و برف نمی‌ترسید، ممکن است برای زندگی در کانادا مقدر باشید!'
+                    : 'If you\'re not afraid of a cozy, remote community with a little ice and snow, you may be destined for life in Canada!'
+                  }
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <img 
+                src="https://images.unsplash.com/photo-1445905595283-21f8ae8a33d2?w=600&h=400&fit=crop"
+                alt="Small Canadian town"
+                className="rounded-2xl shadow-lg w-full h-80 object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Student Visa Section */}
       <section className="py-16 px-6 md:px-12 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6">{countryData.languageSection.title}</h2>
@@ -709,16 +964,19 @@ export default function CountryDashboard() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* ApplyBoard-Style CTA Section */}
       <section className="py-16 px-6 md:px-12 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            {language.code === 'fa' ? 'آماده شروع سفر تحصیلی خود هستید؟' : 'Ready to Start Your Study Journey?'}
+            {language.code === 'fa' 
+              ? 'در کانادا تحصیل کنید و رویاهایتان را محقق سازید'
+              : 'Study in Canada and Achieve Your Dreams'
+            }
           </h2>
           <p className="text-xl mb-8 opacity-90">
             {language.code === 'fa' 
-              ? 'مشاوران متخصص ما آماده راهنمایی شما در تمام مراحل هستند'
-              : 'Our expert consultants are ready to guide you through all steps'
+              ? 'آماده شروع سفر تحصیل در خارج خود هستید؟ ممکن است ترسناک باشد، اما ما اینجا برای شما هستیم! در مسیر ۱.۳ میلیون+ دانشجوی دیگر قدم بردارید و به متخصصان ما اعتماد کنید تا راه شما را راهنمایی کنند.'
+              : 'Ready to launch your study abroad journey? It can be intimidating, but we\'re here for you! Follow in the steps of 1.3M+ other students and trust our experts to guide your way.'
             }
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -726,7 +984,7 @@ export default function CountryDashboard() {
               onClick={handleUniversitiesClick}
               className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-50 transition-all transform hover:scale-105"
             >
-              {language.code === 'fa' ? 'مشاهده دانشگاه‌ها' : 'View Universities'}
+              {language.code === 'fa' ? 'برنامه مناسب خود را پیدا کنید' : 'Find Your Perfect Program'}
             </button>
             <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-blue-600 transition-all">
               {language.code === 'fa' ? 'شروع مشاوره رایگان' : 'Start Free Consultation'}

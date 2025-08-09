@@ -16,6 +16,7 @@ import Programs from "./pages/programs";
 import Profile from "./pages/profile";
 import Applications from "./pages/applications";
 import Purchases from "./pages/purchases";
+import Solutions from "./pages/solutions";
 import NotFound from "@/pages/not-found";
 
 // Authentication and dashboard routing
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/profile" component={Profile} />
       <Route path="/applications" component={Applications} />
       <Route path="/purchases" component={Purchases} />
+      <Route path="/solutions" component={Solutions} />
       <Route path="/studyabroad" component={StudyAbroad} />
       <Route path="/countries" component={AllCountries} />
       <Route path="/country/:country" component={CountryDashboard} />

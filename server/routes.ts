@@ -305,6 +305,96 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // 360 Solutions service routes
+  app.get("/api/solutions/services", async (req, res) => {
+    try {
+      const { category, destination, search } = req.query;
+      
+      // Mock comprehensive services data for Iranian users
+      const services = [
+        {
+          id: '1',
+          name: 'Pearson Test of English',
+          nameFa: 'آزمون انگلیسی پیرسون',
+          category: 'Tests',
+          categoryFa: 'آزمون‌ها',
+          iranianFriendly: true,
+          supportsCrypto: false,
+          rating: 4.8,
+          price: 'From $250',
+          priceFa: 'از ۲۵۰ دلار'
+        },
+        {
+          id: '6',
+          name: 'Cryptocurrency Payment Hub',
+          nameFa: 'مرکز پرداخت ارز دیجیتال',
+          category: 'Financial Services',
+          categoryFa: 'خدمات مالی',
+          iranianFriendly: true,
+          supportsCrypto: true,
+          rating: 4.9,
+          price: 'Low transaction fees',
+          priceFa: 'کارمزد کم تراکنش'
+        }
+      ];
+      
+      let filteredServices = services;
+      
+      if (category && category !== 'all') {
+        filteredServices = filteredServices.filter(s => s.category === category);
+      }
+      
+      if (destination === 'Iran') {
+        filteredServices = filteredServices.filter(s => s.iranianFriendly);
+      }
+      
+      if (search) {
+        const searchLower = search.toString().toLowerCase();
+        filteredServices = filteredServices.filter(s => 
+          s.name.toLowerCase().includes(searchLower) ||
+          s.nameFa.includes(search.toString()) ||
+          s.category.toLowerCase().includes(searchLower)
+        );
+      }
+      
+      res.json(filteredServices);
+    } catch (error) {
+      console.error("Error fetching 360 solutions services:", error);
+      res.status(500).json({ message: "Failed to fetch services" });
+    }
+  });
+
+  app.post("/api/solutions/request-service", async (req, res) => {
+    try {
+      const { serviceId, userInfo, isIranianUser } = req.body;
+      
+      // Process service request with Iranian user considerations
+      const serviceRequest = {
+        id: Date.now().toString(),
+        serviceId,
+        userInfo,
+        isIranianUser,
+        preferCryptocurrencyPayment: isIranianUser,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+      
+      // Store service request (would be in database in real app)
+      await storage.createServiceRequest(serviceRequest);
+      
+      res.json({ 
+        success: true, 
+        requestId: serviceRequest.id,
+        message: isIranianUser ? 
+          'Service request created with cryptocurrency payment options available' :
+          'Service request created successfully'
+      });
+    } catch (error) {
+      console.error("Error processing service request:", error);
+      res.status(500).json({ message: "Failed to process service request" });
+    }
+  });
+
   // Seed database with sample data
   app.post('/api/seed-database', async (req, res) => {
     try {

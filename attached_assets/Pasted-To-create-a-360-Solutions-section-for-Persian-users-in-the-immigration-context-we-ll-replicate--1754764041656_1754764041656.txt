@@ -1,0 +1,200 @@
+To create a **360 Solutions** section for Persian users in the immigration context, we’ll replicate the layout and functionality shown in the image and apply it for services related to Persian-speaking users interested in immigration.
+
+---
+
+### **AI Prompt to Clone the "Student 360 Solutions" Section for Persian Users**
+
+```json
+{
+  "page": "Student 360 Solutions",
+  "layout": {
+    "header": {
+      "style": "background-color: #0072D2; padding: 15px; color: white; font-family: 'Vazir', sans-serif;",
+      "content": {
+        "logo": "ApplyBoard (Persian Version)",
+        "navigation": ["Home", "Profile", "Applications", "Payments", "360 Solutions", "Logout"]
+      }
+    },
+    "main": {
+      "style": "padding: 20px; font-family: 'Vazir', sans-serif;",
+      "sections": [
+        {
+          "type": "intro",
+          "style": "background-color: #f4f4f4; padding: 20px; border-radius: 8px; margin-bottom: 20px;",
+          "content": {
+            "title": "حلول 360 دانشجویی",
+            "description": "همه چیزهایی که باید درباره خدمات ما بدانید. بررسی جزئیات هر دسته‌بندی برای راه‌حل‌های ارزش‌افزوده."
+          }
+        },
+        {
+          "type": "filter-section",
+          "style": "background-color: #ffffff; padding: 20px; border-radius: 8px;",
+          "content": {
+            "filters": [
+              {"label": "ملیت", "type": "select", "options": ["ایران", "آلمان", "آمریکا", "کانادا", "انگلستان"]},
+              {"label": "دسته‌بندی خدمات", "type": "select", "options": ["همه", "آزمون‌ها", "خدمات مالی", "ویزا", "مسکن", "کیت‌های ورود"]}
+            ]
+          }
+        },
+        {
+          "type": "service-cards",
+          "style": "display: flex; flex-wrap: wrap; gap: 20px; padding-top: 20px;",
+          "content": [
+            {
+              "category": "آزمون‌ها",
+              "services": [
+                {"name": "آزمون Pearson", "description": "آزمون Pearson Test of English برای پذیرش تحصیلی در بیش از ۱۰۰۰ دانشگاه جهانی", "button_text": "درخواست اطلاعات", "link": "https://www.applyboard.com/request-test"},
+                {"name": "آزمون TOEFL", "description": "آزمون TOEFL جهت پذیرش در دانشگاه‌های بین‌المللی", "button_text": "خرید هم‌اکنون", "link": "https://www.applyboard.com/buy-now-toefl"}
+              ]
+            },
+            {
+              "category": "خدمات مالی",
+              "services": [
+                {"name": "خدمات وام ApplyBoard", "description": "دریافت وام‌های دانشجویی برای پوشش هزینه‌های تحصیل.", "button_text": "چک کردن صلاحیت", "link": "https://www.applyboard.com/student-loans"},
+                {"name": "پرداخت شهریه با Flywire", "description": "پرداخت راحت شهریه با تایید پرداخت معتبر.", "button_text": "پرداخت شهریه", "link": "https://www.applyboard.com/pay-tuition"}
+              ]
+            },
+            {
+              "category": "ویزا",
+              "services": [
+                {"name": "آمادگی مصاحبه ویزای آمریکا", "description": "تمرین مصاحبه ویزای آمریکا با جلسات شبیه‌سازی شده.", "button_text": "تمرین هم‌اکنون", "link": "https://www.applyboard.com/visa-usa-mock-interview"},
+                {"name": "آمادگی مصاحبه ویزای انگلستان", "description": "تمرین مصاحبه ویزای انگلستان با بررسی و ارزیابی‌های فوری.", "button_text": "تمرین هم‌اکنون", "link": "https://www.applyboard.com/uk-credibility-interview"}
+              ]
+            },
+            {
+              "category": "مسکن",
+              "services": [
+                {"name": "مسکن دانشگاهی با University Living", "description": "یافتن خانه مقرون به صرفه نزدیک به دانشگاه خود.", "button_text": "یافتن مسکن", "link": "https://www.applyboard.com/housing"}
+              ]
+            },
+            {
+              "category": "کیت‌های ورود",
+              "services": [
+                {"name": "کیت‌های ورود به اروپا", "description": "بسته‌های لوازم ضروری مانند تخت‌خواب و لوازم آشپزخانه برای اقامت در اروپا.", "button_text": "گرفتن کیت", "link": "https://www.applyboard.com/get-started-europe-kits"},
+                {"name": "کیت‌های ورود به کانادا", "description": "بسته‌های لوازم ضروری مانند تخت‌خواب، وسایل آشپزخانه برای اقامت در کانادا.", "button_text": "گرفتن کیت", "link": "https://www.applyboard.com/get-started-canada-kits"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "style": "background-color: #f4f4f4; padding: 20px; text-align: center;",
+      "content": {
+        "legal_info": "© 2025 ApplyBoard | Legal | Privacy Policy | Terms & Conditions",
+        "social_media": ["email", "instagram", "facebook", "linkedin"]
+      }
+    }
+  }
+}
+```
+
+### **Explanation of the Prompt:**
+
+1. **Intro Section**:
+
+   * Title: "حلول 360 دانشجویی" (Student 360 Solutions).
+   * A brief description explaining what users can expect from the section (services available for study abroad, such as tests, financial services, visa assistance, etc.).
+
+2. **Filters Section**:
+
+   * Users can filter by **Nationality** and **Service Category**.
+   * Categories include: Tests, Financial Services, Visa, Housing, Arrival Kits.
+
+3. **Service Cards**:
+
+   * Each service category (e.g., Tests, Financial Services, Visa, Housing, Arrival Kits) has a set of cards.
+   * Each card includes a service name, description, and a button that leads to the appropriate link (e.g., request information, buy now).
+   * For example, for **TOEFL**, it would provide a link to buy the TOEFL test or request more info.
+
+4. **Footer**:
+
+   * Includes links to **Legal**, **Privacy Policy**, **Terms & Conditions**, and **Social Media**.
+
+---
+
+### **Step 2: HTML Structure for the 360 Solutions Section**
+
+Here's an example of how the HTML for the services section could look:
+
+```html
+<!-- Intro Section -->
+<div class="intro">
+  <h1>حلول 360 دانشجویی</h1>
+  <p>همه چیزهایی که باید درباره خدمات ما بدانید. بررسی جزئیات هر دسته‌بندی برای راه‌حل‌های ارزش‌افزوده.</p>
+</div>
+
+<!-- Filters Section -->
+<div class="filters">
+  <label for="nationality">ملیت:</label>
+  <select id="nationality">
+    <option>ایران</option>
+    <option>آلمان</option>
+    <option>آمریکا</option>
+    <option>کانادا</option>
+    <option>انگلستان</option>
+  </select>
+  <label for="service_category">دسته‌بندی خدمات:</label>
+  <select id="service_category">
+    <option>همه</option>
+    <option>آزمون‌ها</option>
+    <option>خدمات مالی</option>
+    <option>ویزا</option>
+    <option>مسکن</option>
+    <option>کیت‌های ورود</option>
+  </select>
+</div>
+
+<!-- Service Cards -->
+<div class="service-cards">
+  <!-- Test Services -->
+  <div class="card">
+    <h3>آزمون Pearson</h3>
+    <p>آزمون Pearson Test of English برای پذیرش تحصیلی در بیش از ۱۰۰۰ دانشگاه جهانی.</p>
+    <a href="https://www.applyboard.com/request-test">درخواست اطلاعات</a>
+  </div>
+  <div class="card">
+    <h3>آزمون TOEFL</h3>
+    <p>آزمون TOEFL جهت پذیرش در دانشگاه‌های بین‌المللی.</p>
+    <a href="https://www.applyboard.com/buy-now-toefl">خرید هم‌اکنون</a>
+  </div>
+
+  <!-- More service cards here -->
+</div>
+```
+
+### **Step 3: Back-End Data Management**
+
+1. **Database Schema**:
+   You will need a **database** to store service details for each category (e.g., Test names, descriptions, and links for each service).
+
+```json
+{
+  "service_id": "1",
+  "category": "آزمون‌ها",
+  "name": "آزمون Pearson",
+  "description": "آزمون Pearson Test of English برای پذیرش تحصیلی در بیش از ۱۰۰۰ دانشگاه جهانی.",
+  "button_text": "درخواست اطلاعات",
+  "link": "https://www.applyboard.com/request-test"
+}
+```
+
+2. **API Integration**:
+
+   * Use **RESTful APIs** to fetch the service details dynamically based on the category selected by the user.
+
+```javascript
+GET /services?category=tests&nationality=IR
+```
+
+### **Step 4: Testing and Deployment**
+
+* **Test the functionality** of filtering, service cards, and navigation links.
+* Ensure that the **RTL layout** works properly for Persian users.
+* **Verify mobile responsiveness** and ensure services are accessible across devices.
+
+---
+
+### **Final Notes**:
+
+This prompt and structure will allow you to create a **Student 360 Solutions** section for Persian users, offering valuable services such as tests, visa guidance, housing options, and more. If you need further customization or assistance, feel free to ask!

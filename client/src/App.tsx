@@ -10,12 +10,18 @@ import CountryDashboard from "./pages/country-dashboard";
 import AllCountries from "./pages/all-countries";
 import Universities from "./pages/universities";
 import UniversityDetail from "./pages/university-detail";
+import Dashboard from "./pages/dashboard";
+import Login from "./pages/login";
 import NotFound from "@/pages/not-found";
+
+// Authentication and dashboard routing
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/login" component={Login} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path="/studyabroad" component={StudyAbroad} />
       <Route path="/countries" component={AllCountries} />
       <Route path="/country/:country" component={CountryDashboard} />

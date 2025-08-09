@@ -181,10 +181,14 @@ export default function Home() {
 
           {/* Auth Buttons */}
           <div className="flex items-center space-x-3">
-            <button className="px-4 py-2 text-blue-600 border border-blue-600 rounded-md hover:bg-blue-50 transition-colors text-sm font-medium">
+            <button 
+              onClick={() => setLocation('/login')}
+              className="px-4 py-2 text-blue-600 border border-blue-600 rounded-md hover:bg-blue-50 transition-colors text-sm font-medium">
               {language.code === 'fa' ? 'ثبت نام' : 'Register'}
             </button>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium">
+            <button 
+              onClick={() => setLocation('/login')}
+              className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium">
               {language.code === 'fa' ? 'ورود' : 'Log In'}
             </button>
           </div>

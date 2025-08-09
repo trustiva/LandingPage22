@@ -1,0 +1,144 @@
+Thank you for sharing the image. Based on the dashboard layout in the image, here’s a step-by-step approach to cloning the design and functionality for Persian users:
+
+### **Step 1: Cloning the Design**
+
+This will include the overall structure, color scheme, typography, and key elements such as navigation, cards, and CTA buttons. I'll provide an AI prompt that can help recreate the design in an AI web builder like Webflow, Framer, or Elementor.
+
+### **AI Prompt to Recreate the Dashboard:**
+
+```json
+{
+  "page": "Dashboard",
+  "layout": {
+    "header": {
+      "style": "background-color: #0072D2; padding: 15px; color: white; font-family: 'Vazir', sans-serif;",
+      "content": "App logo (with Persian translation) on left, notification and profile icon on the right."
+    },
+    "main": {
+      "style": "display: flex; flex-direction: column; padding: 20px;",
+      "sections": [
+        {
+          "type": "promotion-banner",
+          "style": "background-color: #FF9F00; padding: 20px; border-radius: 8px; color: white;",
+          "content": {
+            "headline": "برای تحصیل پاداش دریافت کنید!",
+            "description": "با ثبت‌نام در برنامه‌های واجد شرایط، تا 500 دلار (CAD, USD, GBP, EUR) دریافت کنید.",
+            "cta": "جزئیات بیشتر"
+          }
+        },
+        {
+          "type": "progress-tracker",
+          "style": "margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px;",
+          "content": [
+            {"step": "Complete profile", "status": "completed", "icon": "icon-check-circle"},
+            {"step": "Start applying", "status": "in-progress", "icon": "icon-application"},
+            {"step": "Review & submit", "status": "pending", "icon": "icon-review"},
+            {"step": "Get results", "status": "pending", "icon": "icon-results"},
+            {"step": "Apply for Visa", "status": "pending", "icon": "icon-visa"},
+            {"step": "Ready to Enroll", "status": "pending", "icon": "icon-enroll"},
+            {"step": "Enrollment confirmed", "status": "pending", "icon": "icon-confirm"}
+          ]
+        },
+        {
+          "type": "application-form",
+          "style": "margin-top: 40px; background-color: #F8F8F8; padding: 20px; border-radius: 8px;",
+          "content": [
+            {
+              "label": "Find a Program",
+              "cta": "جستجو کنید"
+            },
+            {
+              "label": "Finalize Your Application",
+              "cta": "تکمیل درخواست"
+            },
+            {
+              "label": "Review and Submission",
+              "cta": "بررسی و ارسال"
+            },
+            {
+              "label": "Get Result",
+              "cta": "دریافت نتیجه"
+            },
+            {
+              "label": "Finalize Visa & Admission",
+              "cta": "تکمیل ویزا و پذیرش"
+            },
+            {
+              "label": "Ready to Enroll",
+              "cta": "آماده ثبت‌نام"
+            },
+            {
+              "label": "Enrollment Confirmed",
+              "cta": "ثبت‌نام تأیید شده"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "style": "text-align: center; margin-top: 40px; font-family: 'Vazir', sans-serif;",
+          "content": {
+            "help_section": "Need Help Applying? Contact your advisor at ApplyBoard.",
+            "contact": {
+              "email": "study@applyboard.com",
+              "phone": "+1-844-977-7759"
+            },
+            "social_media": ["email", "instagram", "twitter", "linkedin"]
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+### **Explanation:**
+
+* **Header**: Includes your logo and icons for notifications/profile.
+* **Promotion Banner**: Styled with an attention-grabbing color, this area will highlight current offers or promotions.
+* **Progress Tracker**: Displays application steps (as shown in your image) with icons to show the current status in Persian.
+* **Application Progress Section**: Structured as a list of application phases with buttons to complete them.
+* **Footer**: Includes contact information, support links, and social media channels.
+
+---
+
+### **Step 2: Implement the Code and Functionalities**
+
+Once your AI web builder generates the design based on the above prompt, you will need to:
+
+1. **Adjust the Layout for Persian (RTL)**: Make sure that the entire layout is mirrored correctly for right-to-left languages like Persian.
+2. **Integrate Functionalities**:
+
+   * **Application Tracker**: Use JavaScript (or Webflow’s CMS if it supports dynamic content) to track and update the user’s progress.
+   * **Interactive Elements**: Set up buttons and links to take users through each stage of the application process.
+   * **Notifications/Live Chat**: Integrate a live chat plugin (e.g., Tawk.to or Intercom) for instant user support.
+
+   Here's a sample **JavaScript snippet** for the progress tracker:
+
+```javascript
+document.querySelectorAll('.progress-step').forEach((step, index) => {
+  if(index < currentStep) {
+    step.classList.add('completed');
+  } else if(index === currentStep) {
+    step.classList.add('in-progress');
+  } else {
+    step.classList.add('pending');
+  }
+});
+```
+
+### **Step 3: Set Persian Content and Replace UI Components**
+
+* **Translate All Content**: All text like buttons, instructions, and labels will need to be in Persian.
+* **Use Persian Icons**: You may need icons that are more culturally appropriate or that align with your user’s needs (e.g., local flag icons, visa icons).
+* **Font & Typography**: Use a suitable Persian font, like `Vazir` or `IRANSans`, and make sure the text direction is set to `rtl` in CSS.
+
+### **Step 4: Uploading Assets and Final Tweaks**
+
+* **Images**: Download all the necessary images (e.g., icons, logos) and use tools like Photoshop or online converters to compress them for web use.
+* **Testing**: Test responsiveness across devices and ensure that Persian text renders correctly.
+
+---
+
+### **Final Thoughts:**
+
+Once you apply this prompt and set the project up in your AI web builder, you'll need to add dynamic functionality, test, and deploy. If you need additional functionality or modifications for your target platform, let me know!

@@ -13,6 +13,7 @@ import UniversityDetail from "./pages/university-detail";
 import Dashboard from "./pages/dashboard";
 import Login from "./pages/login";
 import Programs from "./pages/programs";
+import Profile from "./pages/profile";
 import NotFound from "@/pages/not-found";
 
 // Authentication and dashboard routing
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/programs" component={Programs} />
+      <Route path="/profile" component={Profile} />
       <Route path="/studyabroad" component={StudyAbroad} />
       <Route path="/countries" component={AllCountries} />
       <Route path="/country/:country" component={CountryDashboard} />

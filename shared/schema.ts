@@ -9,7 +9,9 @@ import {
   text,
   boolean,
   decimal,
+  date,
 } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -192,6 +194,57 @@ export type InsertApplication = typeof applications.$inferInsert;
 
 export type SavedProgram = typeof savedPrograms.$inferSelect;
 export type InsertSavedProgram = typeof savedPrograms.$inferInsert;
+
+export type SearchHistorySelect = typeof searchHistory.$inferSelect;
+export type SearchHistoryInsert = typeof searchHistory.$inferInsert;
+
+// User profiles for detailed user information and payment preferences
+export const userProfiles = pgTable("user_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  
+  // Personal Information
+  firstName: varchar("first_name").notNull(),
+  lastName: varchar("last_name").notNull(),
+  middleName: varchar("middle_name"),
+  dateOfBirth: date("date_of_birth").notNull(),
+  firstLanguage: varchar("first_language").notNull(),
+  countryOfCitizenship: varchar("country_of_citizenship").notNull(),
+  passportNumber: varchar("passport_number").notNull(),
+  passportExpiryDate: date("passport_expiry_date"),
+  maritalStatus: varchar("marital_status").notNull(), // single, married, divorced, widowed
+  gender: varchar("gender").notNull(), // male, female, other
+  
+  // Address Information
+  address: text("address").notNull(),
+  city: varchar("city").notNull(),
+  provinceState: varchar("province_state").notNull(),
+  country: varchar("country").notNull(),
+  postalCode: varchar("postal_code").notNull(),
+  phoneNumber: varchar("phone_number").notNull(),
+  
+  // Payment Preferences (Special for Iranian users)
+  paymentMethod: varchar("payment_method").notNull().default("cryptocurrency"), // cryptocurrency, international_bank, cash_payment
+  cryptoCurrency: varchar("crypto_currency"), // bitcoin, ethereum, usdt, other
+  cryptoWalletAddress: text("crypto_wallet_address"),
+  
+  // Additional preferences
+  preferredLanguage: varchar("preferred_language").default("en"), // en, fa
+  isIranianUser: boolean("is_iranian_user").default(false),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const userProfilesRelations = relations(userProfiles, ({ one }) => ({
+  user: one(users, {
+    fields: [userProfiles.userId],
+    references: [users.id],
+  }),
+}));
+
+export type UserProfileSelect = typeof userProfiles.$inferSelect;
+export type UserProfileInsert = typeof userProfiles.$inferInsert;
 
 export type SearchHistory = typeof searchHistory.$inferSelect;
 export type InsertSearchHistory = typeof searchHistory.$inferInsert;

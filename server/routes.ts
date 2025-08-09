@@ -177,6 +177,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // User profile routes (with cryptocurrency payment support for Iranian users)
+  app.post("/api/user-profile", async (req, res) => {
+    try {
+      const profileData = req.body;
+      
+      // Detect Iranian users and auto-set cryptocurrency as preferred payment method
+      if (profileData.countryOfCitizenship === 'Iran' || profileData.country === 'Iran') {
+        profileData.isIranianUser = true;
+        if (!profileData.paymentMethod) {
+          profileData.paymentMethod = 'cryptocurrency';
+        }
+      }
+      
+      const profile = await storage.createUserProfile(profileData);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error creating user profile:", error);
+      res.status(500).json({ message: "Failed to create user profile" });
+    }
+  });
+
+  app.get("/api/user-profile/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const profile = await storage.getUserProfile(userId);
+      if (!profile) {
+        return res.status(404).json({ message: "User profile not found" });
+      }
+      res.json(profile);
+    } catch (error) {
+      console.error("Error fetching user profile:", error);
+      res.status(500).json({ message: "Failed to fetch user profile" });
+    }
+  });
+
+  app.put("/api/user-profile/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const updates = req.body;
+      
+      // Auto-detect Iranian users and suggest cryptocurrency payment
+      if (updates.countryOfCitizenship === 'Iran' || updates.country === 'Iran') {
+        updates.isIranianUser = true;
+      } else if (updates.countryOfCitizenship || updates.country) {
+        updates.isIranianUser = false;
+      }
+      
+      const profile = await storage.updateUserProfile(userId, updates);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error updating user profile:", error);
+      res.status(500).json({ message: "Failed to update user profile" });
+    }
+  });
+
   // Seed database with sample data
   app.post('/api/seed-database', async (req, res) => {
     try {

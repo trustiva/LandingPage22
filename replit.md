@@ -3,7 +3,14 @@
 ## Overview
 This project is a comprehensive multilingual migration platform designed to assist users in selecting destination countries and navigating immigration processes. It features a modern, minimalist interface with enhanced country selection capabilities, supporting both Persian (RTL) and English languages. The platform provides detailed visa information, process steps, and specialized guidance for various countries, including a full replication of the ApplyBoard user experience for both public-facing pages (homepage, country-specific pages, study abroad page) and the post-login dashboard. 
 
-**Latest Enhancement (August 2025)**: Complete ApplyBoard program search system clone with PostgreSQL database integration, featuring comprehensive program listings, advanced filtering, real-time search, and exact ApplyBoard visual design. The business vision is to provide a seamless and informative journey for international students and immigrants, leveraging a familiar and trusted interface like ApplyBoard's to maximize user engagement and trust.
+**Latest Enhancement (August 2025)**: Complete ApplyBoard clone including:
+- Program search system with PostgreSQL database integration
+- Full profile management system with exact ApplyBoard visual design
+- Cryptocurrency payment integration specifically for Iranian users facing banking restrictions
+- Advanced filtering, real-time search, and comprehensive program listings
+- Bilingual support (English/Persian) throughout all systems
+
+The platform addresses Iranian students' banking transaction problems by offering Bitcoin, Ethereum, and USDT payment options, ensuring seamless access to international education opportunities despite traditional payment barriers.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

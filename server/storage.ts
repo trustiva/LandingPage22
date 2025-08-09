@@ -1,5 +1,6 @@
 import {
   users,
+  userProfiles,
   institutions,
   programLevels,
   fieldsOfStudy,
@@ -9,6 +10,8 @@ import {
   searchHistory,
   type User,
   type UpsertUser,
+  type UserProfileSelect,
+  type UserProfileInsert,
   type Institution,
   type InsertInstitution,
   type ProgramLevel,
@@ -33,6 +36,11 @@ export interface IStorage {
   // User operations
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  
+  // User profile operations (for detailed information and payment preferences)
+  createUserProfile(profile: UserProfileInsert): Promise<UserProfileSelect>;
+  getUserProfile(userId: string): Promise<UserProfileSelect | undefined>;
+  updateUserProfile(userId: string, updates: Partial<UserProfileInsert>): Promise<UserProfileSelect>;
   
   // Institution operations
   createInstitution(institution: InsertInstitution): Promise<Institution>;
@@ -90,6 +98,26 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  // User profile operations
+  async createUserProfile(profile: UserProfileInsert): Promise<UserProfileSelect> {
+    const [newProfile] = await db.insert(userProfiles).values(profile).returning();
+    return newProfile;
+  }
+
+  async getUserProfile(userId: string): Promise<UserProfileSelect | undefined> {
+    const [profile] = await db.select().from(userProfiles).where(eq(userProfiles.userId, userId));
+    return profile;
+  }
+
+  async updateUserProfile(userId: string, updates: Partial<UserProfileInsert>): Promise<UserProfileSelect> {
+    const [profile] = await db
+      .update(userProfiles)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(userProfiles.userId, userId))
+      .returning();
+    return profile;
   }
 
   // Institution operations

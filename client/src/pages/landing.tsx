@@ -2,6 +2,9 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/useLanguage";
 import { ChevronDown, Search, ArrowRight, Globe, Star, CheckCircle } from "lucide-react";
 import { useState } from "react";
+import heroImage from "@assets/generated_images/ApplyBoard-style_student_collage_design_07c3fc9c.png";
+import europeLifestyle from "@assets/generated_images/European_university_district_lifestyle_b97cc912.png";
+import successStudents from "@assets/generated_images/Students_celebrating_academic_success_a6e876e2.png";
 
 export default function Landing() {
   const { language, switchLanguage } = useLanguage();
@@ -75,7 +78,7 @@ export default function Landing() {
     }
   ];
 
-  const partnerInstitutions = {
+  const partnerInstitutions: { [key: string]: any } = {
     ca: [
       {
         name: 'Western University',
@@ -243,9 +246,9 @@ export default function Landing() {
             {/* Right Content - Hero Image */}
             <div className="relative">
               <img 
-                src="https://www.applyboard.com/wp-content/uploads/2025/06/Group-9966-1-1-1-768x751-1.webp"
-                alt="Students"
-                className="w-full h-auto"
+                src={heroImage}
+                alt="Diverse international students celebrating success"
+                className="w-full h-auto max-w-lg mx-auto"
               />
             </div>
           </div>
@@ -415,9 +418,9 @@ export default function Landing() {
             
             <div>
               <img 
-                src="https://www.applyboard.com/wp-content/uploads/2025/04/Group-10188-2-1.png"
-                alt="Study Program Interface"
-                className="w-full h-auto"
+                src={successStudents}
+                alt="International students celebrating academic achievements"
+                className="w-full h-auto rounded-lg shadow-lg"
               />
             </div>
           </div>
@@ -430,9 +433,9 @@ export default function Landing() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <img 
-                src="https://www.applyboard.com/wp-content/uploads/2025/06/New-Graphic-1536x856-1.webp"
-                alt="360 Solutions"
-                className="w-full h-auto"
+                src={europeLifestyle}
+                alt="European university district showcasing modern student lifestyle and opportunities"
+                className="w-full h-auto rounded-lg shadow-lg"
               />
             </div>
             
@@ -555,7 +558,7 @@ export default function Landing() {
 
           {/* Institution Cards */}
           <div className="grid md:grid-cols-3 gap-8">
-            {partnerInstitutions[activePartnerTab]?.map((institution, index) => (
+            {partnerInstitutions[activePartnerTab]?.map((institution: any, index: number) => (
               <div key={index} className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
                 <img 
                   src={institution.image}

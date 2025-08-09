@@ -646,6 +646,176 @@ export default function CountryDashboard() {
               'Free healthcare'
             ]
         }
+      },
+      uk: {
+        hero: {
+          title: language.code === 'fa' ? 'سفر شما برای تحصیل در بریتانیا از اینجا شروع می‌شود' : 'Your Study Abroad Journey to the United Kingdom Starts Here',
+          subtitle: language.code === 'fa' 
+            ? 'چه انگلستان تاریخی، اسکاتلند دیدنی، ایرلند شمالی زیبا یا گنج پنهان ولز را انتخاب کنید، بریتانیا ممکن است مقصد کاملی برای تحصیل در خارج باشد. همه چیز در مورد بریتانیا بیاموزید و نحوه شروع سفر تحصیلی خود را در آنجا با اطلاعات این صفحه بدانید.'
+            : 'Whether you choose to study in historic England, scenic Scotland, beautiful Northern Ireland, or the hidden gem that is Wales, the United Kingdom might be your perfect study abroad destination. Learn all about the UK, and how to begin your study journey there, with the information on this page.',
+          searchPlaceholder: language.code === 'fa' ? 'جستجوی دوره‌ها...' : 'Course title here...',
+          popularSearches: [
+            { fa: 'مهندسی', en: 'Engineering' },
+            { fa: 'علوم کامپیوتر', en: 'Computer Science' },
+            { fa: 'بهداشت', en: 'Health' }
+          ]
+        },
+        tabs: [
+          { 
+            id: 'academics', 
+            title: language.code === 'fa' ? 'آکادمیک' : 'ACADEMICS',
+            content: {
+              title: language.code === 'fa' ? 'آموزش معتبر جهانی دریافت کنید' : 'Get a Globally Renowned Education',
+              description: language.code === 'fa' 
+                ? 'دانشگاه‌ها و موسسات معتبر فراوان بریتانیا در سراسر جهان به خاطر کیفیت و نوآوری شناخته شده‌اند. این کشور خانه بسیاری از قدیمی‌ترین و تاریخی‌ترین دانشگاه‌های جهان انگلیسی‌زبان است و بریتانیا را به زادگاه مهم آکادمی مدرن تبدیل کرده است. بنابراین، فارغ‌التحصیلان موسسات آکادمیک بریتانیا هوای خاصی از مقام دارند و توسط کارفرمایان برتر در سراسر جهان عمیقاً استثنایی و مطلوب تلقی می‌شوند.'
+                : 'The United Kingdom\'s many prestigious universities and institutes are recognized around the world for their quality and innovation. The country is home to many of the English-speaking world\'s oldest and most historic universities, making the UK an important birthplace of modern academia. Therefore, graduates from academic institutions in the UK have a certain air of status, and are considered to be deeply exceptional and in demand by top employers around the world.',
+              image: 'https://www.applyboard.com/wp-content/uploads/2025/04/acedmics-uk-1024x977.png'
+            }
+          },
+          { 
+            id: 'flexibility', 
+            title: language.code === 'fa' ? 'انعطاف‌پذیری' : 'FLEXIBILITY',
+            content: {
+              title: language.code === 'fa' ? 'بریتانیا همه چیز را دارد' : 'The UK Has It All',
+              description: language.code === 'fa' 
+                ? 'بریتانیا واقعاً چیزی برای همه دارد، از قدیمی‌ترین و معتبرترین دانشگاه‌های جهان گرفته تا موسسات مدرن با امکانات شیک و دوره‌های نوآورانه جدید. راه‌های زیادی برای ورود به آموزش عالی در بریتانیا وجود دارد، از جمله مسیرهای آمادگی، سال‌های بنیادی و دوره‌های زبان انگلیسی پیش از ورود.'
+                : 'The United Kingdom truly has something for everyone, from the world\'s oldest and most prestigious universities to modern-day institutions with sleek amenities and innovative new courses. There are many routes into higher education in the UK, including pathways, foundation years, and pre-sessional English courses.',
+              image: 'https://www.applyboard.com/wp-content/uploads/2025/04/flexibility_uk.png'
+            }
+          },
+          { 
+            id: 'experience', 
+            title: language.code === 'fa' ? 'تجربه' : 'EXPERIENCE',
+            content: {
+              title: language.code === 'fa' ? 'در حین تحصیل و پس از فارغ‌التحصیلی کار کنید' : 'Work While Studying and After Graduation',
+              description: language.code === 'fa' 
+                ? 'برای اکثر دانشجویان بین‌المللی، تحصیل عالی در خارج از کشور پله‌ای به سوی یک شغل هیجان‌انگیز مادام‌العمر است. در بریتانیا، دانشجویان بین‌المللی تمام‌وقت در دوره کارشناسی یا کارشناسی ارشد می‌توانند تا ۲۰ ساعت در هفته در طول دوره تحصیل کار کنند.'
+                : 'For most international students, a great education abroad is a stepping stone to an exciting lifelong career. In the UK, full-time international students in an undergraduate or graduate course can work up to 20 hours per week during their study term.',
+              image: 'https://www.applyboard.com/wp-content/uploads/2025/04/experience-image-977x1024.png'
+            }
+          },
+          { 
+            id: 'life', 
+            title: language.code === 'fa' ? 'زندگی' : 'LIFE',
+            content: {
+              title: language.code === 'fa' ? 'از زندگی دانشجویی فوق‌العاده لذت ببرید' : 'Enjoy Incredible Student Life',
+              description: language.code === 'fa' 
+                ? 'مهم نیست کجای بریتانیا می‌روید، می‌توانید انتظار داشته باشید که در فرهنگ غوطه‌ور شوید، در تاریخ احاطه شوید و به طور کلی از کیفیت زندگی بالایی لذت ببرید! اگر شهر بزرگ را دوست دارید، لندن به مدت حداقل شش سال متوالی بهترین شهر دانشجویی جهان نامیده شده است.'
+                : 'No matter where you go in the United Kingdom, you can expect to be immersed in culture, surrounded by history, and enjoying a high quality of life overall! If you love a big city, London has been named the world\'s best student city for at least six years in a row.',
+              image: 'https://www.applyboard.com/wp-content/uploads/2025/04/life-uk-1024x1009.png'
+            }
+          },
+          { 
+            id: 'research', 
+            title: language.code === 'fa' ? 'تحقیق' : 'RESEARCH',
+            content: {
+              title: language.code === 'fa' ? 'دسترسی و انجام تحقیقات پیشرفته' : 'Access and Perform Cutting-Edge Research',
+              description: language.code === 'fa' 
+                ? 'یکی از بهترین دلایل انتخاب بریتانیا؟ تحقیق و نوآوری آن کاملاً بی‌نظیر است. بریتانیا در مقدمه تحقیقات نوآورانه و فناوری‌های نوظهور قرار دارد و به دانشجویان فرصت همکاری در تحقیقات پیشگامانه، دست یافتن به جدیدترین فناوری و یادگیری از متفکران درخشان می‌دهد.'
+                : 'One of the best reasons to choose the UK? Its research and innovation is absolutely unparalleled. The UK is at the forefront of innovative research and emerging technologies, giving students exposure to insights and experiences that are in high demand around the world.',
+              image: 'https://www.applyboard.com/wp-content/uploads/2025/04/community-uk-1015x1024.png'
+            }
+          }
+        ],
+        programs: [
+          {
+            degree: language.code === 'fa' ? 'کارشناسی ارشد حقوق - حقوق شرکتی' : 'Master of Laws - Corporate Law',
+            university: language.code === 'fa' ? 'دانشگاه ادینبورگ' : 'The University of Edinburgh',
+            category: language.code === 'fa' ? 'حقوق' : 'Law',
+            level: language.code === 'fa' ? 'کارشناسی ارشد' : 'Masters',
+            duration: language.code === 'fa' ? '۱ سال' : '1 year',
+            image: 'https://images.unsplash.com/photo-1589578527966-fdac0f44566c?w=400&h=250&fit=crop'
+          },
+          {
+            degree: language.code === 'fa' ? 'کارشناسی ارشد علوم - بهداشت عمومی جهانی' : 'Master of Science - Global Public Health',
+            university: language.code === 'fa' ? 'دانشگاه گرینویچ' : 'University of Greenwich',
+            category: language.code === 'fa' ? 'بهداشت' : 'Health',
+            level: language.code === 'fa' ? 'کارشناسی ارشد' : 'Masters',
+            duration: language.code === 'fa' ? '۱ سال' : '1 year',
+            image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=250&fit=crop'
+          },
+          {
+            degree: language.code === 'fa' ? 'کارشناسی علوم (افتخاری) - علوم جنایی' : 'Bachelor of Science (Honours) - Forensic Science',
+            university: language.code === 'fa' ? 'دانشگاه بورنموث' : 'Bournemouth University',
+            category: language.code === 'fa' ? 'علوم' : 'Science',
+            level: language.code === 'fa' ? 'کارشناسی' : 'Bachelors',
+            duration: language.code === 'fa' ? '۳ سال' : '3 years',
+            image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=250&fit=crop'
+          }
+        ],
+        testimonials: [
+          {
+            name: language.code === 'fa' ? 'رضا احمدی' : 'Reza Ahmadi',
+            program: language.code === 'fa' ? 'مهندسی کامپیوتر' : 'Computer Engineering',
+            university: language.code === 'fa' ? 'امپریال کالج لندن' : 'Imperial College London',
+            quote: language.code === 'fa'
+              ? 'تحصیل در بریتانیا تجربه‌ای بی‌نظیر بود. کیفیت آموزش جهانی و فرصت‌های تحقیقاتی فوق‌العاده.'
+              : 'Studying in the UK was an unparalleled experience. World-class education quality and amazing research opportunities.',
+            image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop',
+            rating: 5,
+            country: language.code === 'fa' ? 'ایران' : 'Iran'
+          },
+          {
+            name: language.code === 'fa' ? 'فاطمه حسینی' : 'Fateme Hosseini',
+            program: language.code === 'fa' ? 'مدیریت بازرگانی' : 'Business Management',
+            university: language.code === 'fa' ? 'دانشگاه آکسفورد' : 'University of Oxford',
+            quote: language.code === 'fa'
+              ? 'محیط آکادمیک چندفرهنگی و اساتید برجسته، بریتانیا را به بهترین انتخاب برای تحصیل تبدیل کرده است.'
+              : 'Multicultural academic environment and outstanding professors make the UK the best choice for education.',
+            image: 'https://images.unsplash.com/photo-1494790108755-2616b612b977?w=100&h=100&fit=crop',
+            rating: 5,
+            country: language.code === 'fa' ? 'ایران' : 'Iran'
+          }
+        ],
+        workPermissions: {
+          title: language.code === 'fa' ? 'مجوزهای کار' : 'Work Permissions',
+          duringStudy: {
+            title: language.code === 'fa' ? 'در حین تحصیل کار کنید' : 'Work While Studying',
+            hours: language.code === 'fa' ? '۲۰ ساعت در هفته' : '20 Hrs per week',
+            description: language.code === 'fa' ? 'دانشجویان تمام‌وقت می‌توانند ۲۰ ساعت در هفته کار کنند' : 'Full-time students can work 20 hours per week'
+          },
+          afterStudy: {
+            title: language.code === 'fa' ? 'پس از تحصیل کار کنید' : 'Work After Study',
+            duration: language.code === 'fa' ? '۲-۳ سال' : '2-3 Years',
+            description: language.code === 'fa' ? 'ویزای فارغ‌التحصیل برای کار تا ۳ سال' : 'Graduate visa for work up to 3 years'
+          }
+        },
+        visa: {
+          title: language.code === 'fa' ? 'ویزای دانشجویی بریتانیا' : 'Getting a UK Student Visa',
+          description: language.code === 'fa' 
+            ? 'برای تحصیل در بریتانیا، باید برای ویزای دانشجویی (قبلاً به عنوان ویزای دانشجویی Tier 4 "عمومی" شناخته می‌شد) درخواست دهید. می‌توانید درخواست ویزای خود را تا شش ماه قبل از شروع دوره به صورت آنلاین ارسال کنید.'
+            : 'In order to study in the UK, you\'ll need to apply for a Student visa (formerly known as a Tier 4 "General" student visa). You can submit your visa application online within six months of starting your course.',
+          cost: language.code === 'fa' ? 'هزینه متوسط ویزا: ۴۹۰ پوند انگلیس' : 'Average Visa Cost: £490 GBP',
+          requirements: language.code === 'fa' 
+            ? [
+              'تایید پذیرش برای تحصیل (CAS) از موسسه',
+              'اطلاعات بیومتریک',
+              'مدرک حمایت مالی',
+              'مدارک سفر'
+            ]
+            : [
+              'Confirmation of Acceptance for Studies (CAS)',
+              'Biometric information',
+              'Proof of financial support',
+              'Travel documentation'
+            ],
+          image: 'https://www.applyboard.com/wp-content/uploads/2025/04/student-uk-1024x1021.png'
+        },
+        languageRequirements: {
+          title: language.code === 'fa' ? 'مدرک تسلط بر زبان انگلیسی در بریتانیا' : 'Proof of English Proficiency in the UK',
+          description: language.code === 'fa'
+            ? 'اگر با ارائه‌دهنده آموزش عالی در بریتانیا (مثلاً دانشگاه) مطالعه می‌کنید، موسسه سطح زبان انگلیسی شما را به جای دولت بریتانیا ارزیابی می‌کند. الزامات نمره بر اساس دانشگاه و دوره متفاوت است.'
+            : 'If you\'re studying with a Higher Education Provider in the UK (a university, for example), the institution will assess your level of English instead of the UK government. Score requirements vary by university and course.',
+          tests: language.code === 'fa'
+            ? ['TOEFL', 'IELTS', 'PTE', 'کمبریج C1 پیشرفته', 'Duolingo']
+            : ['TOEFL', 'IELTS', 'PTE', 'Cambridge C1 Advanced', 'Duolingo']
+        },
+        didYouKnow: {
+          title: language.code === 'fa' ? 'آیا می‌دانستید؟' : 'Did You Know?',
+          fact: language.code === 'fa' 
+            ? 'بریتانیا دومین مقصد محبوب تحصیلی در جهان است، پس از ایالات متحده.'
+            : 'The United Kingdom is the second most popular study destination in the world, second only to the United States.'
+        }
       }
     };
 
@@ -674,9 +844,9 @@ export default function CountryDashboard() {
             {/* Left Content */}
             <div className="space-y-6">
               <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                {countryCode === 'australia' ? (
+                {(countryCode === 'australia' || countryCode === 'uk') ? (
                   <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    {countryData.hero?.title || 'Study in Australia'}
+                    {countryData.hero?.title || 'Study Abroad'}
                   </span>
                 ) : (
                   <>
@@ -690,8 +860,8 @@ export default function CountryDashboard() {
               </h1>
               
               <p className="text-lg text-gray-600 leading-relaxed">
-                {countryCode === 'australia' 
-                  ? countryData.hero?.subtitle || 'Study in Australia' 
+                {(countryCode === 'australia' || countryCode === 'uk')
+                  ? countryData.hero?.subtitle || 'Study abroad with confidence' 
                   : countryData.heroSubtitle || ''
                 }
               </p>
@@ -700,13 +870,19 @@ export default function CountryDashboard() {
               <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
                 <div className="flex items-center gap-3 mb-4">
                   <img 
-                    src={countryCode === 'australia' ? 'https://flagcdn.com/w20/au.png' : countryData.flag || ''}
-                    alt={countryCode === 'australia' ? 'Australia' : countryData.name || ''}
+                    src={countryCode === 'australia' ? 'https://flagcdn.com/w20/au.png' : 
+                         countryCode === 'uk' ? 'https://flagcdn.com/w20/gb.png' : 
+                         countryData.flag || ''}
+                    alt={countryCode === 'australia' ? 'Australia' : 
+                         countryCode === 'uk' ? 'United Kingdom' : 
+                         countryData.name || ''}
                     className="w-8 h-6 rounded object-cover"
                   />
                   <span className="text-lg font-semibold text-gray-900">
                     {countryCode === 'australia' 
                       ? (language.code === 'fa' ? 'استرالیا' : 'Australia')
+                      : countryCode === 'uk'
+                      ? (language.code === 'fa' ? 'بریتانیا' : 'United Kingdom')
                       : countryData.name || ''
                     }
                   </span>
@@ -737,11 +913,11 @@ export default function CountryDashboard() {
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {[
+                    {(countryData.hero?.popularSearches || [
                       {fa: 'علوم و فناوری', en: 'STEM'},
                       {fa: 'علوم کامپیوتر', en: 'Computer Science'},
                       {fa: 'بهداشت و درمان', en: 'Healthcare'}
-                    ].map((search, index) => (
+                    ]).map((search, index) => (
                       <button
                         key={index}
                         className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors"
@@ -791,6 +967,29 @@ export default function CountryDashboard() {
                       className="rounded-2xl shadow-lg w-full h-48 object-cover"
                     />
                   </>
+                ) : countryCode === 'uk' ? (
+                  <>
+                    <img 
+                      src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=300&h=200&fit=crop"
+                      alt="Big Ben and Houses of Parliament"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1599850443001-9bb6d8a74b8c?w=300&h=200&fit=crop"
+                      alt="British student with backpack"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover mt-8"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=300&h=200&fit=crop"
+                      alt="London Tower Bridge"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover -mt-8"
+                    />
+                    <img 
+                      src="https://images.unsplash.com/photo-1529655683826-3e8bc508bdd3?w=300&h=200&fit=crop"
+                      alt="British flag and university students"
+                      className="rounded-2xl shadow-lg w-full h-48 object-cover"
+                    />
+                  </>
                 ) : (
                   <>
                     <img 
@@ -826,8 +1025,10 @@ export default function CountryDashboard() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              {countryCode === 'australia' 
-                ? (language.code === 'fa' ? '۵ دلیل فوق‌العاده برای تحصیل در استرالیا' : '5 Incredible Reasons to Study in Australia')
+              {(countryCode === 'australia' || countryCode === 'uk')
+                ? (language.code === 'fa' 
+                  ? (countryCode === 'australia' ? '۵ دلیل فوق‌العاده برای تحصیل در استرالیا' : '۵ دلیل فوق‌العاده برای تحصیل در بریتانیا')
+                  : (countryCode === 'australia' ? '5 Incredible Reasons to Study in Australia' : '5 Incredible Reasons to Study in the UK'))
                 : (language.code === 'fa' 
                   ? `۵ دلیل فوق‌العاده برای تحصیل در ${countryData.name || ''}`
                   : `5 Incredible Reasons to Study in ${countryData.name || ''}`
@@ -835,7 +1036,7 @@ export default function CountryDashboard() {
               }
             </h2>
             <div className="flex justify-center gap-2 mb-8">
-              {countryCode === 'australia' 
+              {(countryCode === 'australia' || countryCode === 'uk')
                 ? countryData.tabs?.map((tab: any, index: number) => (
                     <button 
                       key={tab.id}
@@ -936,6 +1137,8 @@ export default function CountryDashboard() {
             <h2 className="text-3xl font-bold text-gray-900">
               {countryCode === 'australia' 
                 ? (language.code === 'fa' ? 'برخی از برنامه‌های برتر تحصیلی استرالیا' : 'Explore Featured Australian Study Programs')
+                : countryCode === 'uk'
+                ? (language.code === 'fa' ? 'برخی از برنامه‌های برتر تحصیلی بریتانیا' : 'Explore Some of the UK\'s Top Study Programs')
                 : (language.code === 'fa' 
                   ? `برخی از برنامه‌های برتر تحصیلی ${countryData.name || ''}`
                   : `Explore Some of ${countryData.name || ''}'s Top Study Programs`
@@ -952,7 +1155,7 @@ export default function CountryDashboard() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {(countryCode === 'australia' ? countryData.programs : countryData.topPrograms)?.map((program: any, index: number) => (
+            {((countryCode === 'australia' || countryCode === 'uk') ? countryData.programs : countryData.topPrograms)?.map((program: any, index: number) => (
               <div key={index} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
                 <img 
                   src={program.image || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=200&fit=crop'}
@@ -969,13 +1172,13 @@ export default function CountryDashboard() {
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
-                    {countryCode === 'australia' 
+                    {(countryCode === 'australia' || countryCode === 'uk')
                       ? program.degree || program.title
                       : program.title
                     }
                   </h3>
                   <p className="text-gray-600 text-sm mb-4">
-                    {countryCode === 'australia' 
+                    {(countryCode === 'australia' || countryCode === 'uk')
                       ? program.university
                       : program.description
                     }
@@ -1163,26 +1366,96 @@ export default function CountryDashboard() {
         </section>
       )}
 
-      {/* English Proficiency Section */}
-      <section className="py-16 px-6 md:px-12 bg-blue-600 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6">{countryData.languageSection.title}</h2>
-          <p className="text-xl text-blue-100 mb-8 max-w-4xl mx-auto leading-relaxed">
-            {countryData.languageSection.description}
-          </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-            {countryData.languageSection.benefits.map((benefit, index) => (
-              <div key={index} className="bg-white bg-opacity-10 p-6 rounded-2xl backdrop-blur-sm">
-                <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-check text-xl"></i>
-                </div>
-                <p className="font-medium">{benefit}</p>
+      {/* UK Work Permissions Section */}
+      {countryCode === 'uk' && (
+        <section className="py-16 px-6 md:px-12 bg-gray-50">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&h=400&fit=crop"
+                  alt="Students working in UK"
+                  className="rounded-2xl shadow-lg w-full h-80 object-cover"
+                />
               </div>
-            ))}
+
+              <div className="space-y-6">
+                <h2 className="text-3xl font-bold text-gray-900">
+                  {language.code === 'fa' ? 'در حین تحصیل و پس از فارغ‌التحصیلی کار کنید' : 'Work While Studying and After Graduation'}
+                </h2>
+                <p className="text-lg text-gray-600 leading-relaxed">
+                  {language.code === 'fa'
+                    ? 'برای دانشجویان بین‌المللی، تحصیل عالی در خارج پله‌ای به سوی یک شغل هیجان‌انگیز است. بریتانیا قوانین منعطف کاری برای کمک به تأمین هزینه تحصیل و ایجاد ارتباط ارائه می‌دهد.'
+                    : 'For international students, a great education abroad is a stepping stone to an exciting career. The UK offers flexible work rules to help fund your studies and build connections.'
+                  }
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-6">
+                  <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                    <div className="text-center">
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">
+                        {language.code === 'fa' ? 'کار در حین تحصیل' : 'Work While Studying'}
+                      </h3>
+                      <div className="text-3xl font-bold text-blue-600 mb-2">20</div>
+                      <p className="text-gray-600">
+                        {language.code === 'fa' ? 'ساعت در هفته' : 'Hours per week'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex-1">
+                    <div className="text-center">
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">
+                        {language.code === 'fa' ? 'ویزای فارغ‌التحصیل' : 'Graduate Visa'}
+                      </h3>
+                      <div className="text-3xl font-bold text-blue-600 mb-2">2-3</div>
+                      <p className="text-gray-600">
+                        {language.code === 'fa' ? 'سال' : 'Years'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* UK "Did You Know" Section */}
+                <div className="bg-blue-50 p-6 rounded-2xl border-l-4 border-blue-500 mt-8">
+                  <h3 className="text-lg font-bold text-blue-900 mb-3">
+                    {language.code === 'fa' ? 'آیا می‌دانستید؟' : 'Did You Know?'}
+                  </h3>
+                  <p className="text-blue-800 leading-relaxed">
+                    {language.code === 'fa'
+                      ? 'فارغ‌التحصیلان دانشجویان بین‌المللی در بریتانیا می‌توانند برای ویزای فارغ‌التحصیل (Graduate visa) درخواست دهند که به آن‌ها اجازه می‌دهد ۲ سال (لیسانس/کارشناسی ارشد) یا ۳ سال (دکترا) در بریتانیا کار کنند.'
+                      : 'International student graduates in the UK can apply for a Graduate visa, which allows them to work in the UK for 2 years (bachelor\'s/master\'s) or 3 years (PhD) after graduation.'
+                    }
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* English Proficiency Section */}
+      {countryData.languageSection && (
+        <section className="py-16 px-6 md:px-12 bg-blue-600 text-white">
+          <div className="max-w-7xl mx-auto text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-6">{countryData.languageSection.title}</h2>
+            <p className="text-xl text-blue-100 mb-8 max-w-4xl mx-auto leading-relaxed">
+              {countryData.languageSection.description}
+            </p>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+              {countryData.languageSection.benefits?.map((benefit, index) => (
+                <div key={index} className="bg-white bg-opacity-10 p-6 rounded-2xl backdrop-blur-sm">
+                  <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <i className="fas fa-check text-xl"></i>
+                  </div>
+                  <p className="font-medium">{benefit}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Student Visa Section - Australia Specific */}
       {countryCode === 'australia' && (
@@ -1246,116 +1519,207 @@ export default function CountryDashboard() {
         </section>
       )}
 
-      {/* Work Study Section */}
-      <section className="py-16 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">{countryData.workStudySection.title}</h2>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                {countryData.workStudySection.description}
-              </p>
-              
-              <div className="space-y-4">
-                {countryData.workStudySection.benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center gap-3">
+      {/* UK Student Visa Section */}
+      {countryCode === 'uk' && (
+        <section className="py-16 px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-bold text-gray-900">
+                  {language.code === 'fa' ? 'دریافت ویزای دانشجویی بریتانیا' : 'Getting a UK Student Visa'}
+                </h2>
+                <p className="text-lg text-gray-600 leading-relaxed">
+                  {language.code === 'fa'
+                    ? 'دانشجویان بین‌المللی برای سفر و تحصیل در بریتانیا به ویزای دانشجویی نیاز دارند. هزینه ویزای دانشجویی ۴۹۰ پوند است.'
+                    : 'International students need a student visa to travel to and study in the UK. The student visa costs £490 GBP.'
+                  }
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  {language.code === 'fa'
+                    ? 'برای درخواست ویزای دانشجویی بریتانیا، شما باید دارای CAS (تأییدیه پذیرش تحصیل) از یک موسسه آموزشی معتبر بریتانیا باشید. این فرآیند معمولاً ۳ هفته طول می‌کشد.'
+                    : 'To apply for a UK student visa, you need a CAS (Confirmation of Acceptance for Studies) from a licensed UK educational institution. The process typically takes 3 weeks.'
+                  }
+                </p>
+                
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
                     <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
                       <i className="fas fa-check text-green-600 text-sm"></i>
                     </div>
-                    <span className="text-gray-700">{benefit}</span>
+                    <span className="text-gray-700">
+                      {language.code === 'fa' ? 'هزینه ویزا: ۴۹۰ پوند' : 'Visa cost: £490 GBP'}
+                    </span>
                   </div>
-                ))}
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                      <i className="fas fa-check text-green-600 text-sm"></i>
+                    </div>
+                    <span className="text-gray-700">
+                      {language.code === 'fa' ? 'CAS از موسسه آموزشی' : 'CAS from educational institution'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                      <i className="fas fa-check text-green-600 text-sm"></i>
+                    </div>
+                    <span className="text-gray-700">
+                      {language.code === 'fa' ? 'زمان پردازش: ۳ هفته' : 'Processing time: 3 weeks'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* English Language Requirements */}
+                <div className="bg-gray-50 p-6 rounded-2xl">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">
+                    {language.code === 'fa' ? 'الزامات زبان انگلیسی' : 'English Language Requirements'}
+                  </h3>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <strong>IELTS:</strong> 6.0-7.0
+                    </div>
+                    <div>
+                      <strong>TOEFL:</strong> 72-94
+                    </div>
+                    <div>
+                      <strong>PTE:</strong> 59-65
+                    </div>
+                    <div>
+                      <strong>Cambridge:</strong> C1 Advanced
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1520637836862-4d197d17c699?w=600&h=400&fit=crop"
+                  alt="UK student visa"
+                  className="rounded-2xl shadow-lg w-full h-80 object-cover"
+                />
               </div>
             </div>
+          </div>
+        </section>
+      )}
 
-            <div>
-              <img 
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop"
-                alt="Students working"
-                className="rounded-2xl shadow-lg w-full h-80 object-cover"
-              />
+      {/* Work Study Section */}
+      {countryData.workStudySection && (
+        <section className="py-16 px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h2 className="text-3xl font-bold text-gray-900 mb-6">{countryData.workStudySection.title}</h2>
+                <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                  {countryData.workStudySection.description}
+                </p>
+                
+                <div className="space-y-4">
+                  {countryData.workStudySection.benefits?.map((benefit, index) => (
+                    <div key={index} className="flex items-center gap-3">
+                      <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                        <i className="fas fa-check text-green-600 text-sm"></i>
+                      </div>
+                      <span className="text-gray-700">{benefit}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop"
+                  alt="Students working"
+                  className="rounded-2xl shadow-lg w-full h-80 object-cover"
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Facts Section */}
-      <section className="py-16 px-6 md:px-12 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {countryData.facts.map((fact, index) => (
-              <div key={index} className="flex gap-6 items-start">
-                <div className="flex-shrink-0">
-                  <img 
-                    src={index === 0 
-                      ? "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=300&h=200&fit=crop"
-                      : "https://images.unsplash.com/photo-1562774053-701939374585?w=300&h=200&fit=crop"
-                    }
-                    alt={fact.title}
-                    className="w-24 h-24 rounded-2xl object-cover"
-                  />
+      {countryData.facts && countryData.facts.length > 0 && (
+        <section className="py-16 px-6 md:px-12 bg-gray-50">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12">
+              {countryData.facts.map((fact, index) => (
+                <div key={index} className="flex gap-6 items-start">
+                  <div className="flex-shrink-0">
+                    <img 
+                      src={index === 0 
+                        ? "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=300&h=200&fit=crop"
+                        : "https://images.unsplash.com/photo-1562774053-701939374585?w=300&h=200&fit=crop"
+                      }
+                      alt={fact.title}
+                      className="w-24 h-24 rounded-2xl object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{fact.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{fact.description}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{fact.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{fact.description}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Tuition Section */}
-      <section className="py-16 px-6 md:px-12 bg-blue-600 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6">{countryData.tuitionSection.title}</h2>
-          <p className="text-xl text-blue-100 mb-12 max-w-4xl mx-auto">
-            {countryData.tuitionSection.description}
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {countryData.tuitionSection.ranges.map((range, index) => (
-              <div key={index} className="bg-white bg-opacity-10 p-8 rounded-2xl backdrop-blur-sm">
-                <h3 className="text-lg font-bold mb-4">{range.level}</h3>
-                <div className="text-3xl font-bold text-yellow-300 mb-2">{range.cost}</div>
-              </div>
-            ))}
+      {countryData.tuitionSection && (
+        <section className="py-16 px-6 md:px-12 bg-blue-600 text-white">
+          <div className="max-w-7xl mx-auto text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-6">{countryData.tuitionSection.title}</h2>
+            <p className="text-xl text-blue-100 mb-12 max-w-4xl mx-auto">
+              {countryData.tuitionSection.description}
+            </p>
+            
+            <div className="grid md:grid-cols-3 gap-8">
+              {countryData.tuitionSection.ranges?.map((range, index) => (
+                <div key={index} className="bg-white bg-opacity-10 p-8 rounded-2xl backdrop-blur-sm">
+                  <h3 className="text-lg font-bold mb-4">{range.level}</h3>
+                  <div className="text-3xl font-bold text-yellow-300 mb-2">{range.cost}</div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Community Section */}
-      <section className="py-16 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <img 
-                src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&h=400&fit=crop"
-                alt="Diverse students"
-                className="rounded-2xl shadow-lg w-full h-80 object-cover"
-              />
-            </div>
+      {countryData.communitySection && (
+        <section className="py-16 px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&h=400&fit=crop"
+                  alt="Diverse students"
+                  className="rounded-2xl shadow-lg w-full h-80 object-cover"
+                />
+              </div>
 
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">{countryData.communitySection.title}</h2>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                {countryData.communitySection.description}
-              </p>
-              
-              <div className="space-y-4">
-                {countryData.communitySection.features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
-                      <i className="fas fa-heart text-blue-600 text-sm"></i>
+              <div>
+                <h2 className="text-3xl font-bold text-gray-900 mb-6">{countryData.communitySection.title}</h2>
+                <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                  {countryData.communitySection.description}
+                </p>
+                
+                <div className="space-y-4">
+                  {countryData.communitySection.features?.map((feature, index) => (
+                    <div key={index} className="flex items-center gap-3">
+                      <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i className="fas fa-heart text-blue-600 text-sm"></i>
+                      </div>
+                      <span className="text-gray-700">{feature}</span>
                     </div>
-                    <span className="text-gray-700">{feature}</span>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ApplyBoard-Style CTA Section */}
       <section className="py-16 px-6 md:px-12 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
@@ -1365,10 +1729,14 @@ export default function CountryDashboard() {
               language.code === 'fa' 
                 ? 'در استرالیا تحصیل کنید و رویاهایتان را محقق سازید'
                 : 'Study in Australia and Achieve Your Dreams'
+            ) : countryCode === 'uk' ? (
+              language.code === 'fa' 
+                ? 'در بریتانیا تحصیل کنید و رویاهایتان را محقق سازید'
+                : 'Study in the UK and Achieve Your Dreams'
             ) : (
               language.code === 'fa' 
-                ? 'در کانادا تحصیل کنید و رویاهایتان را محقق سازید'
-                : 'Study in Canada and Achieve Your Dreams'
+                ? `در ${countryData.name} تحصیل کنید و رویاهایتان را محقق سازید`
+                : `Study in ${countryData.name} and Achieve Your Dreams`
             )}
           </h2>
           <p className="text-xl mb-8 opacity-90">

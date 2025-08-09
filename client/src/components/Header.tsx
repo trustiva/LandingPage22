@@ -56,6 +56,13 @@ export default function Header() {
                     <span className="text-gray-700">{language.code === 'fa' ? 'کانادا' : 'Canada'}</span>
                   </button>
                   <button 
+                    onClick={() => setLocation('/country/uk')}
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center gap-3"
+                  >
+                    <img src="https://flagcdn.com/w20/gb.png" alt="United Kingdom" className="w-5 h-3 rounded object-cover" />
+                    <span className="text-gray-700">{language.code === 'fa' ? 'بریتانیا' : 'United Kingdom'}</span>
+                  </button>
+                  <button 
                     onClick={() => setLocation('/country/germany')}
                     className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center gap-3"
                   >

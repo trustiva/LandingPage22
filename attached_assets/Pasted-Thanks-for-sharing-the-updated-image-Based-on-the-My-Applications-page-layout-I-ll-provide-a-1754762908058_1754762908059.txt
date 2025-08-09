@@ -1,0 +1,189 @@
+Thanks for sharing the updated image. Based on the **"My Applications"** page layout, I'll provide a similar design tailored for Persian users. This will include sections for **Unpaid Applications** and **Paid Applications**, along with the relevant actions and buttons for managing the applications.
+
+---
+
+### **AI Prompt to Clone the "My Applications" Page for Persian Users**
+
+```json
+{
+  "page": "My Applications",
+  "layout": {
+    "header": {
+      "style": "background-color: #0072D2; padding: 15px; color: white; font-family: 'Vazir', sans-serif;",
+      "content": {
+        "logo": "ApplyBoard (Persian Version)",
+        "navigation": ["Home", "Profile", "Applications", "Payments", "Logout"]
+      }
+    },
+    "main": {
+      "style": "padding: 20px; font-family: 'Vazir', sans-serif;",
+      "sections": [
+        {
+          "type": "unpaid-applications",
+          "style": "background-color: #F8F8F8; padding: 20px; border-radius: 8px; margin-bottom: 20px;",
+          "content": {
+            "title": "درخواست‌های پرداخت‌نشده",
+            "table": {
+              "columns": ["وضعیت", "شماره درخواست", "مدرسه", "برنامه", "تاریخ شروع ESL", "تاریخ شروع", "هزینه‌ها"],
+              "rows": [
+                {"status": "در انتظار پرداخت", "app_number": "12345", "school": "St. Clair College", "program": "مدرک تحصیلی مهندسی", "esl_start_date": "سپتامبر 2025", "start_date": "ژانویه 2026", "fees": "15,000 دلار کانادا"},
+                {"status": "در انتظار پرداخت", "app_number": "12346", "school": "University of Toronto", "program": "کارشناسی ارشد", "esl_start_date": "ژانویه 2026", "start_date": "مارس 2026", "fees": "20,000 دلار کانادا"}
+              ]
+            },
+            "actions": {
+              "find_more_button": "یافتن برنامه‌های بیشتر",
+              "pay_button": "پرداخت برای درخواست‌ها"
+            }
+          }
+        },
+        {
+          "type": "paid-applications",
+          "style": "background-color: #FFFFFF; padding: 20px; border-radius: 8px;",
+          "content": {
+            "title": "درخواست‌های پرداخت‌شده",
+            "table": {
+              "columns": ["وضعیت", "شماره درخواست", "مدرسه", "برنامه", "تاریخ شروع ESL", "تاریخ شروع", "الزامات"],
+              "rows": [
+                {"status": "پرداخت شده", "app_number": "98765", "school": "University of British Columbia", "program": "مدیریت کسب‌وکار", "esl_start_date": "سپتامبر 2025", "start_date": "ژانویه 2026", "requirements": "پذیرش مشروط"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "footer": {
+      "style": "background-color: #f4f4f4; padding: 20px; text-align: center;",
+      "content": {
+        "legal_info": "© 2025 ApplyBoard | Legal | Privacy Policy | Terms & Conditions",
+        "social_media": ["email", "instagram", "facebook", "linkedin"]
+      }
+    }
+  }
+}
+```
+
+### **Explanation of the Prompt:**
+
+* **Unpaid Applications Section**:
+
+  * Displays a table with columns for application status, application number, school, program, ESL start date, start date, and fees.
+  * Two buttons:
+
+    * "Find More Programs" (برای یافتن برنامه‌های بیشتر)
+    * "Pay for Applications" (پرداخت برای درخواست‌ها)
+
+* **Paid Applications Section**:
+
+  * Displays a similar table, but with rows for paid applications, including program details and requirements.
+  * This section will show details such as **"payed"** status and **"conditional offer"** for users who have made payments.
+
+* **Footer**:
+
+  * Includes legal and privacy policy links, along with social media buttons (email, Instagram, Facebook, and LinkedIn).
+
+---
+
+### **Step 2: Handling Payments for Applications**
+
+In your application dashboard, you can include the payment option for Iranian users. This can be done through integrating cryptocurrency payments or using local Iranian payment gateways.
+
+For **cryptocurrency payments**, you would:
+
+1. Set up a cryptocurrency payment gateway like **CoinPayments** or **BitPay**.
+2. Provide a button or option in the "Pay for Applications" section to let users pay with cryptocurrencies (e.g., Bitcoin, Ethereum).
+
+### **Step 3: Front-end Data Display**
+
+Here's an example of how you could structure the HTML table for the unpaid and paid applications:
+
+```html
+<!-- Unpaid Applications Section -->
+<div class="unpaid-applications">
+  <h2>درخواست‌های پرداخت‌نشده</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>وضعیت</th>
+        <th>شماره درخواست</th>
+        <th>مدرسه</th>
+        <th>برنامه</th>
+        <th>تاریخ شروع ESL</th>
+        <th>تاریخ شروع</th>
+        <th>هزینه‌ها</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>در انتظار پرداخت</td>
+        <td>12345</td>
+        <td>St. Clair College</td>
+        <td>مدرک تحصیلی مهندسی</td>
+        <td>سپتامبر 2025</td>
+        <td>ژانویه 2026</td>
+        <td>15,000 دلار کانادا</td>
+      </tr>
+      <!-- More unpaid applications here -->
+    </tbody>
+  </table>
+  <button onclick="findMorePrograms()">یافتن برنامه‌های بیشتر</button>
+  <button onclick="payForApplications()">پرداخت برای درخواست‌ها</button>
+</div>
+
+<!-- Paid Applications Section -->
+<div class="paid-applications">
+  <h2>درخواست‌های پرداخت‌شده</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>وضعیت</th>
+        <th>شماره درخواست</th>
+        <th>مدرسه</th>
+        <th>برنامه</th>
+        <th>تاریخ شروع ESL</th>
+        <th>تاریخ شروع</th>
+        <th>الزامات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>پرداخت شده</td>
+        <td>98765</td>
+        <td>University of British Columbia</td>
+        <td>مدیریت کسب‌وکار</td>
+        <td>سپتامبر 2025</td>
+        <td>ژانویه 2026</td>
+        <td>پذیرش مشروط</td>
+      </tr>
+      <!-- More paid applications here -->
+    </tbody>
+  </table>
+</div>
+```
+
+### **Step 4: Back-end Integration**
+
+1. **Database**: You should have a database to store user applications and their payment status.
+
+   * For each application, store:
+
+     * Application number, status (paid/unpaid), program, school, fees, ESL start date, etc.
+     * Payment information: if paid or pending.
+
+2. **Payment Gateway Integration**:
+
+   * Use an API from a crypto payment gateway to handle payments for Iranian users.
+   * Make sure to update the application status once the payment is confirmed.
+
+---
+
+### **Step 5: Testing and Deployment**
+
+* **Test the filtering and display of applications** for both paid and unpaid.
+* Ensure that **payment integration works** securely and efficiently.
+* **Mobile responsiveness**: Ensure the page displays correctly on mobile devices, considering Persian RTL layout.
+
+---
+
+### **Final Thoughts**:
+
+This will allow you to clone the **My Applications** page, customize it for Persian users, and handle the payment for applications in a smooth manner. If you need further help with back-end integrations or any other technical aspects, feel free to ask!

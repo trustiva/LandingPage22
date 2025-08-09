@@ -1,0 +1,193 @@
+Thanks for sharing the new image. Based on the detailed program listings you want to clone (such as filtering, program details, tuition, location, etc.), here’s how to implement this in your own site for Persian users with a dashboard and filtering system.
+
+---
+
+### **Step 1: Key Features of the Search & Program Listing Page**
+
+* **Search Filters**: Allow users to filter by program level, field of study, institution, tuition, etc.
+* **Program Listings**: Each program will display key details: location, tuition fees, application fees, success prediction, duration, and program type.
+* **Actionable Buttons**: Options like "Create Application", "Details", etc.
+* **Pagination**: For multiple pages of results.
+* **Success Prediction**: Show predictions like "Very High", "Low", etc.
+
+---
+
+### **AI Prompt to Clone the Program Search Page**
+
+```json
+{
+  "page": "Program Search",
+  "layout": {
+    "header": {
+      "style": "background-color: #0072D2; padding: 15px; color: white; font-family: 'Vazir', sans-serif;",
+      "content": {
+        "logo": "ApplyBoard (Persian Version)",
+        "search_bar": {
+          "type": "search",
+          "placeholder": "چه چیزی می‌خواهید مطالعه کنید؟",
+          "filters": [
+            {"label": "سطح برنامه", "options": ["کارشناسی", "کارشناسی ارشد", "دکترا"]},
+            {"label": "رشته تحصیلی", "options": ["علوم انسانی", "مهندسی", "مدیریت", "پزشکی", "کامپیوتر"]},
+            {"label": "کشور مقصد", "options": ["کانادا", "آمریکا", "انگلستان"]},
+            {"label": "نوع برنامه", "options": ["پیش‌دانشگاهی", "کارشناسی", "فوق‌لیسانس"]},
+            {"label": "نوع ورود", "options": ["بدون آزمون", "با آزمون"]}
+          ]
+        }
+      }
+    },
+    "main": {
+      "style": "padding: 20px;",
+      "sections": [
+        {
+          "type": "program-listing",
+          "style": "display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;",
+          "content": [
+            {
+              "program_name": "دیپلم مهندسی ساختمان",
+              "institution": "St. Clair College",
+              "location": "انتاریو، کانادا",
+              "tuition": "14,156 دلار کانادا",
+              "application_fee": "125 دلار کانادا",
+              "duration": "24 ماه",
+              "success_prediction": "Very High",
+              "apply_button": "ایجاد درخواست",
+              "details_button": "جزئیات"
+            },
+            {
+              "program_name": "مدرک تحصیلی مدیریت بازرگانی بین‌المللی",
+              "institution": "St. Clair College",
+              "location": "انتاریو، کانادا",
+              "tuition": "13,640 دلار کانادا",
+              "application_fee": "125 دلار کانادا",
+              "duration": "20 ماه",
+              "success_prediction": "High",
+              "apply_button": "ایجاد درخواست",
+              "details_button": "جزئیات"
+            },
+            {
+              "program_name": "لیسانس هنر",
+              "institution": "Alexander College",
+              "location": "بریتیش کلمبیا، کانادا",
+              "tuition": "18,300 دلار کانادا",
+              "application_fee": "200 دلار کانادا",
+              "duration": "24 ماه",
+              "success_prediction": "Low",
+              "apply_button": "ایجاد درخواست",
+              "details_button": "جزئیات"
+            }
+          ]
+        },
+        {
+          "type": "pagination",
+          "style": "text-align: center; margin-top: 20px;",
+          "content": {
+            "pages": [1, 2, 3, 4],
+            "current_page": 1,
+            "next_button": "بعدی",
+            "prev_button": "قبلی"
+          }
+        }
+      ]
+    },
+    "footer": {
+      "style": "background-color: #f4f4f4; padding: 20px; text-align: center;",
+      "content": {
+        "contact_info": "برای کمک در ثبت‌نام، با مشاور خود تماس بگیرید.",
+        "contact_details": {
+          "email": "study@applyboard.com",
+          "phone": "+1-844-977-7759"
+        },
+        "social_media": ["email", "instagram", "twitter", "linkedin"]
+      }
+    }
+  }
+}
+```
+
+### **Explanation of the Prompt:**
+
+* **Header**: Includes a logo (Persian version) and a search bar with filters in Persian (e.g., level, field of study, country).
+* **Program Listings**: Displays cards for each program with key details such as program name, tuition, success prediction, and action buttons (in Persian).
+* **Pagination**: Pagination controls to navigate between multiple pages of results.
+* **Footer**: Contact information and social media links.
+
+### **Step 2: Data Integration for Persian Users**
+
+To integrate Persian user data (like tuition fees in CAD and program success predictions), you’ll need to:
+
+1. **Back-end Database**: Store program data (e.g., program name, tuition, application fee, location, success prediction, etc.) in a database (SQL or NoSQL).
+2. **API for Data Fetching**: Use an API to fetch the program data dynamically. Your API should take into account user preferences and search filters. Example in a REST API:
+
+```javascript
+GET /programs?country=IR&degree=bachelors&language=persian&page=1
+```
+
+3. **Database Schema**: Structure the database to store detailed information for each program:
+
+```json
+{
+  "program_id": 1,
+  "program_name": "دیپلم مهندسی ساختمان",
+  "institution": "St. Clair College",
+  "location": "انتاریو، کانادا",
+  "tuition": "14,156 دلار کانادا",
+  "application_fee": "125 دلار کانادا",
+  "duration": "24 ماه",
+  "success_prediction": "Very High",
+  "program_url": "https://applyboard.com/program/1",
+  "details": "Program details link"
+}
+```
+
+### **Step 3: Implementing the Filter Functionality**
+
+1. **Filters for Persian Users**: Allow users to filter results by:
+
+   * **Program Level**: Bachelors, Masters, PhD, etc.
+   * **Field of Study**: Engineering, Arts, IT, etc.
+   * **Institution**: List of partner institutions.
+   * **Tuition Fees**: Filter based on tuition fee range.
+   * **Program Type**: Full-time, part-time, co-op, etc.
+2. **Front-end JavaScript for Filter Logic**: Example snippet to handle dynamic filters:
+
+```javascript
+function applyFilters(filters) {
+  const queryParams = new URLSearchParams(filters).toString();
+  fetch(`/programs?${queryParams}`)
+    .then(response => response.json())
+    .then(data => renderPrograms(data));
+}
+```
+
+### **Step 4: Displaying the Data**
+
+Once the program data is fetched from the API, you can display it on the front-end. Use **JavaScript** or a **web builder** like Webflow to dynamically populate the results grid.
+
+Here’s how the structure might look in HTML:
+
+```html
+<div class="program-list">
+  <!-- Dynamically Generated Program Cards -->
+  <div class="program-card">
+    <h3>دیپلم مهندسی ساختمان</h3>
+    <p>مؤسسه: St. Clair College</p>
+    <p>شهریه: 14,156 دلار کانادا</p>
+    <button onclick="createApplication()">ایجاد درخواست</button>
+    <button onclick="viewDetails()">جزئیات</button>
+  </div>
+  <!-- More program cards here -->
+</div>
+```
+
+### **Step 5: Testing and Launch**
+
+* **RTL Support**: Make sure the entire layout is Right-to-Left (RTL) for Persian users.
+* **User Experience**: Test the filters, data display, and pagination.
+* **SEO**: Ensure your website is optimized for Persian search terms.
+* **Responsiveness**: Ensure the site is mobile-friendly.
+
+---
+
+### **Final Notes:**
+
+This will enable you to replicate ApplyBoard's program search and data display with Persian localization. If you need further assistance with coding or integrations, feel free to ask!

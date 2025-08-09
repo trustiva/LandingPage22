@@ -5,17 +5,38 @@ import {
   pgTable,
   timestamp,
   varchar,
-  integer,
   text,
+  integer,
   boolean,
   decimal,
-  date,
+  pgEnum,
 } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
-import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod";
+import { createInsertSchema } from 'drizzle-zod';
+import { z } from 'zod';
 
-// Session storage table.
+// Enums
+export const applicationStatusEnum = pgEnum('application_status', [
+  'draft', 'submitted', 'under_review', 'pending_payment', 'paid', 
+  'accepted', 'rejected', 'waitlisted', 'completed'
+]);
+
+export const paymentStatusEnum = pgEnum('payment_status', [
+  'pending', 'processing', 'completed', 'failed', 'refunded'
+]);
+
+export const paymentMethodEnum = pgEnum('payment_method', [
+  'credit_card', 'bitcoin', 'ethereum', 'usdt', 'bank_transfer'
+]);
+
+export const programLevelEnum = pgEnum('program_level', [
+  'certificate', 'diploma', 'bachelors', 'masters', 'phd', 'postdoc'
+]);
+
+export const citizenshipEnum = pgEnum('citizenship', [
+  'iranian', 'canadian', 'american', 'british', 'other'
+]);
+
+// Session storage table (Required for Replit Auth)
 export const sessions = pgTable(
   "sessions",
   {
@@ -26,260 +47,245 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table.
+// Users table (Required for Replit Auth)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: varchar("email").unique(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  phone: varchar("phone"),
+  citizenship: citizenshipEnum("citizenship").default('other'),
+  preferredLanguage: varchar("preferred_language", { length: 2 }).default('en'),
+  stripeCustomerId: varchar("stripe_customer_id"),
+  cryptoWalletAddress: varchar("crypto_wallet_address"),
+  isVerified: boolean("is_verified").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// Institutions/Schools table
+// Institutions table
 export const institutions = pgTable("institutions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: varchar("name", { length: 255 }).notNull(),
   nameEn: varchar("name_en", { length: 255 }).notNull(),
-  nameFa: varchar("name_fa", { length: 255 }).notNull(),
-  logoUrl: varchar("logo_url"),
-  country: varchar("country", { length: 100 }).notNull(),
-  province: varchar("province", { length: 100 }),
-  city: varchar("city", { length: 100 }).notNull(),
+  nameFa: varchar("name_fa", { length: 255 }),
+  location: varchar("location", { length: 255 }).notNull(),
+  province: varchar("province", { length: 100 }).notNull(),
+  country: varchar("country", { length: 100 }).default('Canada'),
   website: varchar("website"),
-  establishedYear: integer("established_year"),
-  institutionType: varchar("institution_type", { length: 50 }), // University, College, Institute
-  ranking: integer("ranking"),
+  logoUrl: varchar("logo_url"),
   description: text("description"),
   descriptionFa: text("description_fa"),
+  establishedYear: integer("established_year"),
+  ranking: integer("ranking"),
   isPartner: boolean("is_partner").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
-
-// Program levels table
-export const programLevels = pgTable("program_levels", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: varchar("name", { length: 100 }).notNull(),
-  nameEn: varchar("name_en", { length: 100 }).notNull(),
-  nameFa: varchar("name_fa", { length: 100 }).notNull(),
-  order: integer("order").default(0),
-});
-
-// Fields of study table
-export const fieldsOfStudy = pgTable("fields_of_study", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: varchar("name", { length: 255 }).notNull(),
-  nameEn: varchar("name_en", { length: 255 }).notNull(),
-  nameFa: varchar("name_fa", { length: 255 }).notNull(),
-  category: varchar("category", { length: 100 }),
-  categoryFa: varchar("category_fa", { length: 100 }),
-});
+}, (table) => [
+  index("idx_institutions_country").on(table.country),
+  index("idx_institutions_province").on(table.province),
+]);
 
 // Programs table
 export const programs = pgTable("programs", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: varchar("name", { length: 500 }).notNull(),
-  nameEn: varchar("name_en", { length: 500 }).notNull(),
-  nameFa: varchar("name_fa", { length: 500 }).notNull(),
-  institutionId: varchar("institution_id").references(() => institutions.id),
-  programLevelId: varchar("program_level_id").references(() => programLevels.id),
-  fieldOfStudyId: varchar("field_of_study_id").references(() => fieldsOfStudy.id),
-  
-  // Program details
+  institutionId: varchar("institution_id").references(() => institutions.id).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  titleEn: varchar("title_en", { length: 255 }).notNull(),
+  titleFa: varchar("title_fa", { length: 255 }),
+  level: programLevelEnum("level").notNull(),
   duration: integer("duration"), // in months
-  durationText: varchar("duration_text", { length: 50 }),
-  durationTextFa: varchar("duration_text_fa", { length: 50 }),
-  
-  // Financial information
-  tuitionCAD: decimal("tuition_cad", { precision: 10, scale: 2 }),
-  tuitionUSD: decimal("tuition_usd", { precision: 10, scale: 2 }),
+  tuitionFee: decimal("tuition_fee", { precision: 10, scale: 2 }),
   applicationFee: decimal("application_fee", { precision: 10, scale: 2 }),
-  currency: varchar("currency", { length: 10 }).default('CAD'),
-  
-  // Program features
-  isOnline: boolean("is_online").default(false),
-  isPartTime: boolean("is_part_time").default(false),
-  isCoOp: boolean("is_co_op").default(false),
-  hasInternship: boolean("has_internship").default(false),
-  
-  // Admission requirements
-  minimumGPA: decimal("minimum_gpa", { precision: 3, scale: 2 }),
-  englishRequirement: varchar("english_requirement", { length: 100 }),
-  additionalRequirements: text("additional_requirements"),
-  additionalRequirementsFa: text("additional_requirements_fa"),
-  
-  // Program tags
-  tags: jsonb("tags"), // Array of strings for tags like "Popular", "Fast Acceptance", etc.
-  
-  // Success prediction
-  successPrediction: varchar("success_prediction", { length: 20 }), // "Very High", "High", "Medium", "Low"
-  
-  // Application features
-  instantSubmission: boolean("instant_submission").default(false),
-  instantOffer: boolean("instant_offer").default(false),
-  
-  // Intake periods
-  intakes: jsonb("intakes"), // Array of objects with intake dates and availability
-  
-  // Program description
+  currency: varchar("currency", { length: 3 }).default('CAD'),
   description: text("description"),
   descriptionFa: text("description_fa"),
-  
-  // Career prospects
-  careerProspects: text("career_prospects"),
-  careerProspectsFa: text("career_prospects_fa"),
-  
-  // Program URL and external references
-  programUrl: varchar("program_url"),
-  applyBoardId: varchar("apply_board_id"),
-  
-  // Status
+  requirements: jsonb("requirements"),
+  requirementsFa: jsonb("requirements_fa"),
+  intakeMonths: jsonb("intake_months"), // Array of months [1, 5, 9]
+  fieldOfStudy: varchar("field_of_study", { length: 100 }),
   isActive: boolean("is_active").default(true),
-  isPublished: boolean("is_published").default(true),
-  
+  applicationDeadline: timestamp("application_deadline"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => [
+  index("idx_programs_institution").on(table.institutionId),
+  index("idx_programs_level").on(table.level),
+  index("idx_programs_field").on(table.fieldOfStudy),
+]);
 
-// User applications table
+// Applications table
 export const applications = pgTable("applications", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  programId: varchar("program_id").references(() => programs.id),
-  status: varchar("status", { length: 50 }).default('draft'), // draft, submitted, under_review, accepted, rejected
-  applicationData: jsonb("application_data"), // Store form data
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  programId: varchar("program_id").references(() => programs.id).notNull(),
+  status: applicationStatusEnum("status").default('draft'),
+  paymentStatus: paymentStatusEnum("payment_status").default('pending'),
+  applicationData: jsonb("application_data"),
+  documents: jsonb("documents"), // Array of document URLs
   submittedAt: timestamp("submitted_at"),
+  reviewedAt: timestamp("reviewed_at"),
+  decisionAt: timestamp("decision_at"),
+  notes: text("notes"),
+  reviewerNotes: text("reviewer_notes"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => [
+  index("idx_applications_user").on(table.userId),
+  index("idx_applications_status").on(table.status),
+  index("idx_applications_payment").on(table.paymentStatus),
+]);
 
-// User saved programs (favorites/wishlist)
+// Payments table
+export const payments = pgTable("payments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  applicationId: varchar("application_id").references(() => applications.id),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 10 }).default('CAD'),
+  method: paymentMethodEnum("method").notNull(),
+  status: paymentStatusEnum("status").default('pending'),
+  stripePaymentIntentId: varchar("stripe_payment_intent_id"),
+  cryptoTransactionHash: varchar("crypto_transaction_hash"),
+  cryptoAddress: varchar("crypto_address"),
+  cryptoCurrency: varchar("crypto_currency"),
+  exchangeRate: decimal("exchange_rate", { precision: 15, scale: 8 }),
+  processedAt: timestamp("processed_at"),
+  failureReason: text("failure_reason"),
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  index("idx_payments_user").on(table.userId),
+  index("idx_payments_status").on(table.status),
+  index("idx_payments_method").on(table.method),
+]);
+
+// Saved Programs table
 export const savedPrograms = pgTable("saved_programs", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  programId: varchar("program_id").references(() => programs.id),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  programId: varchar("program_id").references(() => programs.id).notNull(),
+  notes: text("notes"),
   createdAt: timestamp("created_at").defaultNow(),
-});
+}, (table) => [
+  index("idx_saved_programs_user").on(table.userId),
+]);
 
-// Search history for analytics
+// Search History table
 export const searchHistory = pgTable("search_history", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").references(() => users.id),
-  searchQuery: varchar("search_query", { length: 500 }),
+  searchTerm: varchar("search_term", { length: 255 }),
   filters: jsonb("filters"),
-  resultsCount: integer("results_count"),
+  resultCount: integer("result_count"),
   createdAt: timestamp("created_at").defaultNow(),
-});
+}, (table) => [
+  index("idx_search_history_user").on(table.userId),
+]);
 
-// Type exports
-export type User = typeof users.$inferSelect;
-export type UpsertUser = typeof users.$inferInsert;
-
-export type Institution = typeof institutions.$inferSelect;
-export type InsertInstitution = typeof institutions.$inferInsert;
-
-export type ProgramLevel = typeof programLevels.$inferSelect;
-export type InsertProgramLevel = typeof programLevels.$inferInsert;
-
-export type FieldOfStudy = typeof fieldsOfStudy.$inferSelect;
-export type InsertFieldOfStudy = typeof fieldsOfStudy.$inferInsert;
-
-export type Program = typeof programs.$inferSelect;
-export type InsertProgram = typeof programs.$inferInsert;
-
-export type Application = typeof applications.$inferSelect;
-export type InsertApplication = typeof applications.$inferInsert;
-
-export type SavedProgram = typeof savedPrograms.$inferSelect;
-export type InsertSavedProgram = typeof savedPrograms.$inferInsert;
-
-export type SearchHistorySelect = typeof searchHistory.$inferSelect;
-export type SearchHistoryInsert = typeof searchHistory.$inferInsert;
-
-// User profiles for detailed user information and payment preferences
-export const userProfiles = pgTable("user_profiles", {
+// Notifications table
+export const notifications = pgTable("notifications", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  
-  // Personal Information
-  firstName: varchar("first_name").notNull(),
-  lastName: varchar("last_name").notNull(),
-  middleName: varchar("middle_name"),
-  dateOfBirth: date("date_of_birth").notNull(),
-  firstLanguage: varchar("first_language").notNull(),
-  countryOfCitizenship: varchar("country_of_citizenship").notNull(),
-  passportNumber: varchar("passport_number").notNull(),
-  passportExpiryDate: date("passport_expiry_date"),
-  maritalStatus: varchar("marital_status").notNull(), // single, married, divorced, widowed
-  gender: varchar("gender").notNull(), // male, female, other
-  
-  // Address Information
-  address: text("address").notNull(),
-  city: varchar("city").notNull(),
-  provinceState: varchar("province_state").notNull(),
-  country: varchar("country").notNull(),
-  postalCode: varchar("postal_code").notNull(),
-  phoneNumber: varchar("phone_number").notNull(),
-  
-  // Payment Preferences (Special for Iranian users)
-  paymentMethod: varchar("payment_method").notNull().default("cryptocurrency"), // cryptocurrency, international_bank, cash_payment
-  cryptoCurrency: varchar("crypto_currency"), // bitcoin, ethereum, usdt, other
-  cryptoWalletAddress: text("crypto_wallet_address"),
-  
-  // Additional preferences
-  preferredLanguage: varchar("preferred_language").default("en"), // en, fa
-  isIranianUser: boolean("is_iranian_user").default(false),
-  
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  titleFa: varchar("title_fa", { length: 255 }),
+  message: text("message").notNull(),
+  messageFa: text("message_fa"),
+  type: varchar("type", { length: 50 }).notNull(), // email, sms, push, system
+  isRead: boolean("is_read").default(false),
+  sentAt: timestamp("sent_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  index("idx_notifications_user").on(table.userId),
+  index("idx_notifications_unread").on(table.isRead),
+]);
+
+// Services table (for 360 Solutions)
+export const services = pgTable("services", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: varchar("name", { length: 255 }).notNull(),
+  nameEn: varchar("name_en", { length: 255 }).notNull(),
+  nameFa: varchar("name_fa", { length: 255 }),
+  description: text("description"),
+  descriptionFa: text("description_fa"),
+  price: decimal("price", { precision: 10, scale: 2 }),
+  currency: varchar("currency", { length: 3 }).default('CAD'),
+  category: varchar("category", { length: 100 }), // visa, test, housing, etc.
+  isActive: boolean("is_active").default(true),
+  metadata: jsonb("metadata"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const userProfilesRelations = relations(userProfiles, ({ one }) => ({
-  user: one(users, {
-    fields: [userProfiles.userId],
-    references: [users.id],
-  }),
-}));
+// Service Orders table
+export const serviceOrders = pgTable("service_orders", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  serviceId: varchar("service_id").references(() => services.id).notNull(),
+  status: varchar("status", { length: 50 }).default('pending'),
+  paymentStatus: paymentStatusEnum("payment_status").default('pending'),
+  orderData: jsonb("order_data"),
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).default('CAD'),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  index("idx_service_orders_user").on(table.userId),
+  index("idx_service_orders_status").on(table.status),
+]);
 
-export type UserProfileSelect = typeof userProfiles.$inferSelect;
-export type UserProfileInsert = typeof userProfiles.$inferInsert;
-
+// Type exports
+export type UpsertUser = typeof users.$inferInsert;
+export type User = typeof users.$inferSelect;
+export type Institution = typeof institutions.$inferSelect;
+export type InsertInstitution = typeof institutions.$inferInsert;
+export type Program = typeof programs.$inferSelect;
+export type InsertProgram = typeof programs.$inferInsert;
+export type Application = typeof applications.$inferSelect;
+export type InsertApplication = typeof applications.$inferInsert;
+export type Payment = typeof payments.$inferSelect;
+export type InsertPayment = typeof payments.$inferInsert;
+export type SavedProgram = typeof savedPrograms.$inferSelect;
+export type InsertSavedProgram = typeof savedPrograms.$inferInsert;
 export type SearchHistory = typeof searchHistory.$inferSelect;
 export type InsertSearchHistory = typeof searchHistory.$inferInsert;
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = typeof notifications.$inferInsert;
+export type Service = typeof services.$inferSelect;
+export type InsertService = typeof services.$inferInsert;
+export type ServiceOrder = typeof serviceOrders.$inferSelect;
+export type InsertServiceOrder = typeof serviceOrders.$inferInsert;
 
-// Zod schemas for validation
-export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
-export const insertInstitutionSchema = createInsertSchema(institutions).omit({ id: true, createdAt: true, updatedAt: true });
-export const insertProgramSchema = createInsertSchema(programs).omit({ id: true, createdAt: true, updatedAt: true });
-export const insertApplicationSchema = createInsertSchema(applications).omit({ id: true, createdAt: true, updatedAt: true });
-export const insertSavedProgramSchema = createInsertSchema(savedPrograms).omit({ id: true, createdAt: true });
+// Zod schemas
+export const insertUserSchema = createInsertSchema(users);
+export const insertInstitutionSchema = createInsertSchema(institutions);
+export const insertProgramSchema = createInsertSchema(programs);
+export const insertApplicationSchema = createInsertSchema(applications);
+export const insertPaymentSchema = createInsertSchema(payments);
+export const insertSavedProgramSchema = createInsertSchema(savedPrograms);
+export const insertNotificationSchema = createInsertSchema(notifications);
+export const insertServiceSchema = createInsertSchema(services);
+export const insertServiceOrderSchema = createInsertSchema(serviceOrders);
 
-// Search filters schema
-export const searchFiltersSchema = z.object({
+// Search schemas
+export const programSearchSchema = z.object({
   query: z.string().optional(),
-  country: z.string().optional(),
-  province: z.string().optional(),
-  city: z.string().optional(),
-  institutionId: z.string().optional(),
-  programLevelId: z.string().optional(),
-  fieldOfStudyId: z.string().optional(),
-  minTuition: z.number().optional(),
-  maxTuition: z.number().optional(),
-  duration: z.number().optional(),
-  isOnline: z.boolean().optional(),
-  isPartTime: z.boolean().optional(),
-  isCoOp: z.boolean().optional(),
-  hasInternship: z.boolean().optional(),
-  successPrediction: z.enum(['Very High', 'High', 'Medium', 'Low']).optional(),
-  instantSubmission: z.boolean().optional(),
-  instantOffer: z.boolean().optional(),
-  tags: z.array(z.string()).optional(),
-  intakes: z.array(z.string()).optional(),
-  sortBy: z.enum(['relevance', 'tuition_asc', 'tuition_desc', 'duration', 'success_prediction']).default('relevance'),
+  level: z.array(z.string()).optional(),
+  location: z.array(z.string()).optional(),
+  tuitionMin: z.number().optional(),
+  tuitionMax: z.number().optional(),
+  field: z.array(z.string()).optional(),
+  intake: z.array(z.number()).optional(),
+  duration: z.object({
+    min: z.number().optional(),
+    max: z.number().optional(),
+  }).optional(),
   page: z.number().default(1),
-  limit: z.number().default(12),
+  limit: z.number().default(20),
+  sort: z.enum(['relevance', 'tuition_asc', 'tuition_desc', 'duration_asc', 'duration_desc']).default('relevance'),
 });
 
-export type SearchFilters = z.infer<typeof searchFiltersSchema>;
+export type ProgramSearchParams = z.infer<typeof programSearchSchema>;

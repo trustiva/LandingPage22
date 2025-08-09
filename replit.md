@@ -1,16 +1,23 @@
-# Migration Platform
+# ApplyBoard Clone for Persian Users - Complete Immigration Platform
 
 ## Overview
-This project is a comprehensive multilingual migration platform designed to assist users in selecting destination countries and navigating immigration processes. It features a modern, minimalist interface with enhanced country selection capabilities, supporting both Persian (RTL) and English languages. The platform provides detailed visa information, process steps, and specialized guidance for various countries, including a full replication of the ApplyBoard user experience for both public-facing pages (homepage, country-specific pages, study abroad page) and the post-login dashboard. 
+This is a comprehensive, production-ready ApplyBoard clone specifically designed for Persian-speaking users. The platform provides a complete international education application system with specialized features addressing Iranian students' unique needs, particularly banking restrictions through cryptocurrency payment integration.
 
-**Latest Enhancement (August 2025)**: Complete ApplyBoard clone including:
-- Program search system with PostgreSQL database integration
-- Full profile management system with exact ApplyBoard visual design
-- Cryptocurrency payment integration specifically for Iranian users facing banking restrictions
-- Advanced filtering, real-time search, and comprehensive program listings
-- Bilingual support (English/Persian) throughout all systems
+**Complete ApplyBoard System Replication (August 2025)**:
+- **Complete Dashboard System**: Exact ApplyBoard dashboard with unpaid/paid applications management
+- **Program Search Engine**: Advanced search with 15+ filters and Canadian institution database
+- **Profile Management**: Complete user profile system with Iranian citizenship auto-detection
+- **Applications Management**: Full application tracking with crypto payment prompts
+- **Purchases & Financial**: Cryptocurrency payment system (Bitcoin, Ethereum, USDT) with transaction tracking
+- **360 Solutions Hub**: Comprehensive immigration services (tests, visa, housing, financial, arrival kits)
+- **Bilingual Interface**: Complete Persian/English support with proper RTL layout throughout
 
-The platform addresses Iranian students' banking transaction problems by offering Bitcoin, Ethereum, and USDT payment options, ensuring seamless access to international education opportunities despite traditional payment barriers.
+**Production Features**:
+- Auto-detection of Iranian users with cryptocurrency payment recommendations
+- Blockchain transaction verification and tracking
+- Professional ApplyBoard visual design with exact color schemes and layouts
+- Advanced filtering and search capabilities across all sections
+- Complete API integration for real-time data management
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

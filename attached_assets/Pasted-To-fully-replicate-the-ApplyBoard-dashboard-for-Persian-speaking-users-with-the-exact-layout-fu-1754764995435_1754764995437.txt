@@ -1,0 +1,286 @@
+To fully replicate the ApplyBoard dashboard for **Persian-speaking users** with the exact layout, functionalities, and features of the source website, we'll break it down into clear steps. These steps will cover the entire process, from setup to deployment, including the front-end and back-end implementation.
+
+---
+
+### **Step-by-Step Full Detailed Prompt to Clone ApplyBoard for Persian Users**
+
+#### **1. Global Structure and Design (Themes, Fonts, and Colors)**
+
+We'll start by defining the general style for the entire site, ensuring it matches the theme of the original ApplyBoard website.
+
+### **Global Styles Prompt**
+
+```json
+{
+  "global_styles": {
+    "background_color": "#F8F8F8",
+    "header_background_color": "#0072D2",
+    "font_family": "Vazir, sans-serif",
+    "primary_button_color": "#0072D2",
+    "secondary_button_color": "#FFFFFF",
+    "text_color": "#141414",
+    "button_text_color": "#FFFFFF",
+    "footer_background_color": "#F4F4F4"
+  }
+}
+```
+
+* **Header & Navigation**: The main color is **#0072D2**, and the font is **Vazir**, commonly used for Persian text.
+* **Primary and Secondary Buttons**: Buttons should use the same **blue (#0072D2)** with white text for easy contrast.
+
+---
+
+#### **2. Header and Navigation Bar**
+
+The header contains logo, navigation items (Home, Profile, Applications, Payments, etc.), and user profile icon.
+
+### **Header Prompt**
+
+```json
+{
+  "header": {
+    "style": {
+      "background-color": "#0072D2",
+      "padding": "15px",
+      "font-family": "'Vazir', sans-serif",
+      "color": "white"
+    },
+    "content": {
+      "logo": "ApplyBoard (Persian Version)",
+      "navigation": ["خانه", "پروفایل", "درخواست‌ها", "پرداخت‌ها", "360 Solutions", "خروج"]
+    }
+  }
+}
+```
+
+* The header uses **RTL (Right to Left)** layout for Persian users.
+* Links such as **"Home", "Profile", "Applications"** will be translated into Persian.
+
+---
+
+#### **3. Dashboard Section (Main Content)**
+
+This section contains cards with important data: **Unpaid Applications**, **Paid Applications**, **Application Status**, and any **promotions**.
+
+### **Dashboard Layout Prompt**
+
+```json
+{
+  "dashboard": {
+    "main_sections": [
+      {
+        "section": "Unpaid Applications",
+        "style": {
+          "background-color": "#FFFFFF",
+          "padding": "20px",
+          "border-radius": "8px",
+          "margin-bottom": "20px"
+        },
+        "content": {
+          "title": "درخواست‌های پرداخت‌نشده",
+          "columns": ["وضعیت", "شماره درخواست", "مدرسه", "برنامه", "تاریخ شروع", "هزینه‌ها"]
+        }
+      },
+      {
+        "section": "Paid Applications",
+        "style": {
+          "background-color": "#FFFFFF",
+          "padding": "20px",
+          "border-radius": "8px"
+        },
+        "content": {
+          "title": "درخواست‌های پرداخت‌شده",
+          "columns": ["وضعیت", "شماره درخواست", "مدرسه", "برنامه", "تاریخ شروع", "الزامات"]
+        }
+      }
+    ]
+  }
+}
+```
+
+* **Unpaid Applications**: Displays pending applications.
+* **Paid Applications**: Displays applications that have been paid for, including any requirements.
+
+---
+
+#### **4. Application and Payment Integration**
+
+The user will interact with **unpaid applications**, **pay for applications**, and track **application status**.
+
+### **Payment Method and Application Prompt**
+
+```json
+{
+  "payment_section": {
+    "style": {
+      "background-color": "#FFFFFF",
+      "padding": "20px",
+      "border-radius": "8px"
+    },
+    "content": {
+      "title": "پرداخت برای درخواست‌ها",
+      "payment_button": {
+        "label": "پرداخت درخواست‌ها",
+        "action": "payForApplications()"
+      }
+    }
+  }
+}
+```
+
+1. **Payment Integration**:
+
+   * Include **cryptocurrency** payment options for Iranian users.
+   * **Payment Button**: When clicked, the user will be redirected to the payment platform (e.g., CoinPayments or Flywire for tuition payments).
+2. **Track Payments**: Store payment information and update the application status once paid.
+
+---
+
+#### **5. 360 Solutions Section**
+
+This section provides value-added services, such as test services, financial services, visa guidance, housing options, and more.
+
+### **360 Solutions Prompt**
+
+```json
+{
+  "student_360_solutions": {
+    "title": "حلول 360 دانشجویی",
+    "sections": [
+      {
+        "category": "آزمون‌ها",
+        "services": [
+          {
+            "name": "آزمون Pearson",
+            "description": "آزمون Pearson Test of English برای پذیرش تحصیلی",
+            "button_text": "درخواست اطلاعات",
+            "link": "https://www.applyboard.com/request-test"
+          }
+        ]
+      },
+      {
+        "category": "خدمات مالی",
+        "services": [
+          {
+            "name": "وام‌های ApplyBoard",
+            "description": "دریافت وام برای تحصیل.",
+            "button_text": "چک کردن صلاحیت",
+            "link": "https://www.applyboard.com/student-loans"
+          }
+        ]
+      },
+      {
+        "category": "ویزا",
+        "services": [
+          {
+            "name": "آمادگی مصاحبه ویزا",
+            "description": "تمرین مصاحبه ویزا به زبان فارسی",
+            "button_text": "تمرین هم‌اکنون",
+            "link": "https://www.applyboard.com/visa-mock-interview"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+* **Test Services**: Such as **TOEFL**, **IELTS**, etc.
+* **Financial Services**: Including student loans, payment help, etc.
+* **Visa**: Services related to visa interviews for the U.S., Canada, UK, etc.
+
+---
+
+#### **6. User Profile and Application Management**
+
+Users can manage their profile, update personal information, and track their applications.
+
+### **User Profile Prompt**
+
+```json
+{
+  "profile": {
+    "title": "پروفایل من",
+    "sections": [
+      {
+        "section": "اطلاعات شخصی",
+        "fields": [
+          {"label": "نام", "type": "text", "name": "first_name", "value": "Amir"},
+          {"label": "تاریخ تولد", "type": "date", "name": "dob", "value": "2002-06-05"},
+          {"label": "کشور", "type": "text", "name": "country", "value": "ایران"}
+        ]
+      },
+      {
+        "section": "آدرس",
+        "fields": [
+          {"label": "آدرس", "type": "text", "name": "address", "value": "Astara Guilan 42"},
+          {"label": "شماره تلفن", "type": "text", "name": "phone", "value": "+092111981876"}
+        ]
+      }
+    ]
+  }
+}
+```
+
+* **Personal Information**: Allow users to update their personal details in Persian.
+* **Address Section**: Include fields for updating address and contact information.
+
+---
+
+#### **7. Footer with Legal and Social Media Links**
+
+Footer includes **legal information**, **social media links**, and a **Live Chat** feature.
+
+### **Footer Prompt**
+
+```json
+{
+  "footer": {
+    "style": {
+      "background-color": "#f4f4f4",
+      "padding": "20px",
+      "text-align": "center"
+    },
+    "content": {
+      "legal_info": "© 2025 ApplyBoard | Legal | Privacy Policy | Terms & Conditions",
+      "social_media": ["email", "instagram", "facebook", "linkedin"],
+      "live_chat": {
+        "label": "چت آنلاین",
+        "action": "startChat()"
+      }
+    }
+  }
+}
+```
+
+* **Live Chat**: Persian users can directly communicate with customer support in Persian via a live chat.
+
+---
+
+### **8. Back-End Integration**
+
+1. **Database**:
+
+   * Store **user data**, **application data**, and **payment status** in a database.
+   * Keep track of **test requests**, **student loans**, **visa status**, and **housing preferences**.
+
+2. **Payment Integration**:
+
+   * Set up payment gateways like **Flywire** for tuition payments or **CoinPayments** for cryptocurrency payments.
+   * Use APIs to handle payments, track payment statuses, and update the user's application status upon successful payment.
+
+---
+
+### **9. Testing and Deployment**
+
+* **Test UI Components**: Ensure all components are correctly displayed for RTL languages like Persian.
+* **Check for responsiveness**: Make sure the website adapts to various screen sizes, especially mobile devices.
+* **Verify Payment Process**: Ensure payment methods work as expected, including cryptocurrency options.
+
+---
+
+### **Final Thoughts**
+
+This detailed step-by-step guide includes everything required to replicate the **ApplyBoard Dashboard** for **Persian-speaking users**. From the **user interface (UI)** to **payment integrations**, every section has been translated and adjusted for a seamless Persian-language experience.
+
+Feel free to ask if you need further assistance on the back-end setup or additional features!

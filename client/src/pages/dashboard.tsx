@@ -1,5 +1,24 @@
 import { useState } from 'react';
+import { Link } from 'wouter';
+import { 
+  FileText, 
+  AlertCircle, 
+  CheckCircle, 
+  Bitcoin, 
+  Search, 
+  Globe,
+  Zap,
+  TrendingUp,
+  Calendar,
+  DollarSign,
+  CreditCard,
+  User
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/hooks/useLanguage';
+import Navigation from '@/components/navigation';
 
 export default function Dashboard() {
   const { language } = useLanguage();
